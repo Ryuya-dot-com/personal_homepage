@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Academic CV of Ryuya Komuro / 小室竜也: education, appointments, awards, and research funding.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>CV | Ryuya Komuro / 小室竜也</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #23262b;
+    --text-muted: #5b6169;
+    --primary: #1f3a5f;
+    --accent: #9c6b30;
+    --border: #e3e0d8;
+    --tag-bg: #f0ede5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c;
+      --surface: #1a1e25;
+      --text: #e7e5df;
+      --text-muted: #a7acb5;
+      --primary: #8fb2e0;
+      --accent: #d9b878;
+      --border: #2a2f38;
+      --tag-bg: #212630;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171c; --surface: #1a1e25; --text: #e7e5df; --text-muted: #a7acb5;
+    --primary: #8fb2e0; --accent: #d9b878; --border: #2a2f38; --tag-bg: #212630;
+  }
+  :root[data-theme="light"] {
+    --bg: #faf9f6; --surface: #ffffff; --text: #23262b; --text-muted: #5b6169;
+    --primary: #1f3a5f; --accent: #9c6b30; --border: #e3e0d8; --tag-bg: #f0ede5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .serif {
+    font-family: ui-serif, Georgia, "Hiragino Mincho ProN", serif;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  a { color: var(--primary); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: currentColor; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header.site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 920px; margin: 0 auto; gap: 16px; }
+  .brand { font-size: 1.05rem; font-weight: 600; }
+  nav.main-nav { display: flex; align-items: center; gap: 20px; font-size: 0.88rem; white-space: nowrap; }
+  nav.main-nav a { color: var(--text-muted); }
+  nav.main-nav a:hover { color: var(--primary); }
+  nav.main-nav a[aria-current="page"] { color: var(--text); font-weight: 650; border-bottom-color: var(--accent); }
+  #lang-toggle {
+    font: inherit; font-size: 0.85rem; cursor: pointer;
+    background: var(--tag-bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 14px;
+  }
+  #lang-toggle:hover { border-color: var(--primary); color: var(--primary); }
+  @media (max-width: 760px) {
+    .header-inner { position: relative; align-items: flex-start; flex-direction: column; gap: 9px; padding-bottom: 10px; }
+    nav.main-nav { width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 3px; scrollbar-width: thin; }
+    #lang-toggle { position: absolute; top: 9px; right: 24px; }
+  }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 74px; }
+  section:last-of-type { border-bottom: none; }
+  @media (max-width: 640px) { section { scroll-margin-top: 112px; } }
+  .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; font-weight: 600; }
+  h2.section-title { font-size: 1.55rem; margin: 0 0 24px; }
+
+  .hero { padding: 64px 0 48px; }
+  .avatar {
+    width: 108px; height: 108px; border-radius: 50%;
+    object-fit: cover; display: block;
+    margin-bottom: 22px;
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .hero h1 { font-size: 2rem; margin: 0 0 6px; }
+  .hero .position { color: var(--text-muted); font-size: 1rem; margin: 0 0 20px; }
+  .hero .bio { max-width: 62ch; }
+  .link-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+  .link-row a {
+    font-size: 0.88rem; padding: 7px 14px; border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+  }
+  .link-row a:hover { border-color: var(--primary); color: var(--primary); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 8px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+  h3.sub { font-size: 1rem; margin: 0 0 14px; color: var(--text); }
+  ul.timeline { list-style: none; margin: 0; padding: 0; }
+  ul.timeline li { padding: 0 0 12px 0; font-size: 0.94rem; color: var(--text-muted); }
+  ul.timeline li b { color: var(--text); display: block; font-weight: 500; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+  .tag { background: var(--tag-bg); color: var(--text-muted); font-size: 0.82rem; padding: 5px 12px; border-radius: 999px; }
+
+  .research-lead { max-width: 65ch; color: var(--text-muted); margin: -8px 0 26px; }
+  .record-counts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+  .record-count {
+    display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text-muted); font-size: 0.82rem;
+  }
+  .record-count strong { color: var(--text); font-size: 1rem; }
+
+  .featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .featured-grid { grid-template-columns: 1fr; } }
+  .featured-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 17px 18px; color: var(--text);
+  }
+  .featured-card:hover { border-color: var(--primary); }
+  .featured-card .featured-year { color: var(--accent); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; }
+  .featured-card .featured-title { display: block; margin-top: 6px; font-size: 0.91rem; line-height: 1.55; font-weight: 600; }
+  .featured-card .featured-why { display: block; margin-top: 7px; color: var(--text-muted); font-size: 0.8rem; line-height: 1.55; }
+
+  .filter-panel { margin: 38px 0 20px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .filter-label { margin: 0 0 10px; color: var(--text-muted); font-size: 0.82rem; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-btn {
+    font: inherit; font-size: 0.78rem; line-height: 1.2; cursor: pointer;
+    padding: 7px 11px; color: var(--text-muted); background: var(--tag-bg);
+    border: 1px solid transparent; border-radius: 999px;
+  }
+  .filter-btn:hover { color: var(--primary); border-color: var(--primary); }
+  .filter-btn[aria-pressed="true"] { color: var(--surface); background: var(--primary); border-color: var(--primary); }
+
+  .year-group { margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: clip; }
+  .year-group > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    cursor: pointer; padding: 15px 18px; color: var(--text); font-weight: 650; list-style: none;
+  }
+  .year-group > summary::-webkit-details-marker { display: none; }
+  .year-group > summary::after { content: "+"; color: var(--primary); font-size: 1.2rem; font-weight: 400; }
+  .year-group[open] > summary::after { content: "−"; }
+  .year-group[open] > summary { border-bottom: 1px solid var(--border); }
+  .year-count { color: var(--text-muted); font-size: 0.78rem; font-weight: 400; margin-left: auto; }
+  .year-content { padding: 0 18px; }
+  .pub-card { padding: 22px 0; border-bottom: 1px dashed var(--border); scroll-margin-top: 82px; }
+  .pub-card:last-child { border-bottom: none; }
+  .pub-citation { margin: 0; font-size: 0.9rem; line-height: 1.68; }
+  .pub-citation a { font-weight: 650; }
+  .pub-flags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .pub-flag { color: var(--accent); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.02em; }
+  .keyword-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+  .keyword { padding: 4px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--text-muted); font-size: 0.72rem; line-height: 1.35; }
+  .abstract-block { margin-top: 14px; padding: 13px 15px; background: var(--bg); border-left: 3px solid var(--border); border-radius: 0 8px 8px 0; }
+  .abstract-label { margin: 0 0 5px; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .abstract-block p:last-child { margin: 0; color: var(--text-muted); font-size: 0.84rem; line-height: 1.75; }
+  .archive-note { color: var(--text-muted); font-size: 0.8rem; margin: 16px 0 0; }
+  .empty-filter { display: none; color: var(--text-muted); font-size: 0.86rem; padding: 14px 0; }
+  .empty-filter.is-visible { display: block; }
+
+  .presentation-list { list-style: none; padding: 0; margin: 0; }
+  .presentation-list li { padding: 14px 0; border-bottom: 1px dashed var(--border); font-size: 0.86rem; line-height: 1.65; }
+  .presentation-list li:last-child { border-bottom: none; }
+  .presentation-list a { color: var(--text); }
+  .presentation-list a:hover { color: var(--primary); }
+  .presentation-date { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.76rem; }
+  [hidden] { display: none !important; }
+
+  h3.group-title { font-size: 1.05rem; margin: 36px 0 14px; }
+  ol.pub-list, ul.plain-list { margin: 0; padding: 0 0 0 1.3em; }
+  ol.pub-list li, ul.plain-list li { font-size: 0.93rem; margin-bottom: 12px; color: var(--text); }
+  ol.pub-list li::marker, ul.plain-list li::marker { color: var(--text-muted); }
+  .pub-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+  details.more { margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 16px; }
+  details.more summary { cursor: pointer; font-size: 0.9rem; color: var(--primary); font-weight: 500; }
+  details.more ul.plain-list { margin-top: 16px; }
+
+  .grants li, .awards li { font-size: 0.93rem; margin-bottom: 10px; }
+  .year-badge { color: var(--accent); font-weight: 600; margin-right: 6px; }
+
+  .proj-intro { max-width: 62ch; margin-bottom: 28px; color: var(--text-muted); }
+  .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 640px) { .proj-grid { grid-template-columns: 1fr; } }
+  .proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .proj-card .name { font-weight: 600; font-size: 0.98rem; }
+  .proj-card .name a { color: var(--text); }
+  .proj-card .name a:hover { color: var(--primary); }
+  .proj-card .desc { font-size: 0.86rem; color: var(--text-muted); margin: 8px 0 12px; min-height: 2.6em; }
+  .lang-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-muted); }
+  .lang-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot, var(--accent)); display: inline-block; }
+  .proj-more { margin-top: 24px; font-size: 0.9rem; }
+
+  .home-gateway { padding-top: 38px; }
+  .gateway-intro { max-width: 64ch; color: var(--text-muted); margin: 0 0 24px; }
+  .gateway-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gateway-card { display: block; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); }
+  .gateway-card:hover { border-color: var(--primary); }
+  .gateway-card .gateway-kicker { display: block; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+  .gateway-card .gateway-title { display: block; margin-top: 5px; font-family: ui-serif, Georgia, "Hiragino Mincho ProN", serif; font-size: 1.08rem; font-weight: 650; }
+  .gateway-card .gateway-desc { display: block; margin-top: 7px; color: var(--text-muted); font-size: 0.82rem; line-height: 1.65; }
+  @media (max-width: 640px) { .gateway-grid { grid-template-columns: 1fr; } }
+
+  .project-section-title { margin: 40px 0 14px; font-size: 1.1rem; }
+  .proj-card.featured { grid-column: span 2; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .proj-card .status { display: inline-block; margin-bottom: 9px; color: var(--accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .proj-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .proj-actions a { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid var(--border); border-radius: 7px; color: var(--text); font-size: 0.77rem; }
+  .proj-actions a.primary { color: var(--surface); background: var(--primary); border-color: var(--primary); }
+  .proj-actions a:hover { color: var(--primary); border-color: var(--primary); }
+  .proj-actions a.primary:hover { color: var(--surface); filter: brightness(1.08); }
+  .project-note { margin-top: 12px; color: var(--text-muted); font-size: 0.76rem; }
+
+  body.page-home #research,
+  body.page-home #projects { display: none; }
+  body.page-publications #about,
+  body.page-publications #projects,
+  body.page-publications .cv-block,
+  body.page-publications .talks-block,
+  body.page-publications .home-gateway { display: none; }
+  body.page-talks #about,
+  body.page-talks #projects,
+  body.page-talks .publication-block,
+  body.page-talks .cv-block,
+  body.page-talks .home-gateway { display: none; }
+  body.page-cv #projects,
+  body.page-cv .publication-block,
+  body.page-cv .talks-block,
+  body.page-cv .home-gateway { display: none; }
+  body.page-cv #research > .eyebrow,
+  body.page-cv #research > .section-title { display: none; }
+  body.page-projects #about,
+  body.page-projects #research,
+  body.page-projects .home-gateway { display: none; }
+  body:not(.page-home) .home-gateway { display: none; }
+  body.page-talks #research > .section-title .publications-heading,
+  body.page-talks #research > .eyebrow .publications-heading { display: none; }
+  body:not(.page-talks) .talks-heading { display: none; }
+  @media (max-width: 640px) { .proj-card.featured { grid-column: span 1; } }
+
+  footer { padding: 40px 0 60px; }
+  footer .link-row a { font-size: 0.85rem; }
+  footer .copy { margin-top: 24px; font-size: 0.8rem; color: var(--text-muted); }
+
+  [data-i18n="en"] { display: none; }
+  body[data-active-lang="en"] [data-i18n="ja"] { display: none; }
+  body[data-active-lang="en"] [data-i18n="en"] { display: revert; }
+</style>
+</head>
+<body class="page-cv">
+
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand serif">
+      <span data-i18n="ja">小室竜也</span><span data-i18n="en">Ryuya Komuro</span>
+    </div>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks</a>
+      <a href="cv.html" aria-current="page">CV</a>
+      <a href="projects.html">Projects</a>
+      <button id="lang-toggle" type="button" aria-label="switch language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="about">
+    <img class="avatar" src="assets/avatar.jpg" alt="Ryuya Komuro">
+    <h1><span data-i18n="ja">小室 竜也</span><span data-i18n="en">Ryuya Komuro</span></h1>
+    <p class="position">
+      <span data-i18n="ja">日本学術振興会特別研究員PD（東北大学大学院国際文化研究科）</span>
+      <span data-i18n="en">JSPS Postdoctoral Research Fellow, Graduate School of International Cultural Studies, Tohoku University</span>
+    </p>
+    <p class="bio" data-i18n="ja">
+      第二言語習得・語彙習得・英語教育に興味があります。2024年3月、筑波大学大学院人文社会科学研究科にて博士（文学）を取得しました。付随的・意図的語彙学習、語彙サイズテストの妥当性検証、読解テストの自動採点など、実証的・計量的アプローチによる研究に取り組んでいます。現在は日本学術振興会特別研究員 (PD) として東北大学に所属し、言語適性と学習の相互作用の検討や、語彙・文法テストの妥当性検証などのプロジェクトに取り組んでいます。統計解析・心理言語学実験に役立つツールをGitHub上で公開しています。
+    </p>
+    <p class="bio" data-i18n="en">
+      I am interested in second language acquisition, vocabulary learning, and English language education. I received my Ph.D. in Literature from the Graduate School of Humanities and Social Sciences, University of Tsukuba, in March 2024. My research takes an empirical, quantitative approach to topics such as incidental and intentional vocabulary learning, the validation of vocabulary size tests, and automated scoring of reading tests. I am currently a JSPS Postdoctoral Research Fellow (PD) affiliated with Tohoku University, working on projects examining the interaction between language aptitude and learning, and validating vocabulary and grammar tests. I share tools useful for statistical analysis and psycholinguistic experiments on GitHub.
+    </p>
+
+    <div class="link-row">
+      <a href="https://researchmap.jp/Komuro-Ryuya" target="_blank" rel="noopener">researchmap ↗</a>
+      <a href="https://github.com/Ryuya-dot-com" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://orcid.org/0000-0001-9205-0926" target="_blank" rel="noopener">ORCID ↗</a>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3 class="sub"><span data-i18n="ja">学歴</span><span data-i18n="en">Education</span></h3>
+        <ul class="timeline" data-i18n="ja">
+          <li><b>2024年3月</b>筑波大学大学院 人文社会科学研究群 人文学学位プログラム 博士後期課程 修了 博士（文学）</li>
+          <li><b>2021年3月</b>筑波大学大学院 人文社会科学研究科 現代語現代文化専攻 博士前期課程 修了 修士（言語学）</li>
+        </ul>
+        <ul class="timeline" data-i18n="en">
+          <li><b>Mar. 2024</b>Ph.D. in Literature, Degree Programs in Humanities and Social Sciences, University of Tsukuba</li>
+          <li><b>Mar. 2021</b>M.A. in Linguistics, Graduate School of Humanities and Social Sciences, University of Tsukuba</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub"><span data-i18n="ja">職歴</span><span data-i18n="en">Career</span></h3>
+        <ul class="timeline" data-i18n="ja">
+          <li><b>2024年4月–</b>東北大学大学院国際文化研究科／日本学術振興会特別研究員（PD）</li>
+          <li><b>2023年4月–2024年3月</b>日本学術振興会特別研究員（DC2）</li>
+        </ul>
+        <ul class="timeline" data-i18n="en">
+          <li><b>Apr. 2024–</b>JSPS Postdoctoral Research Fellow (PD), Graduate School of International Cultural Studies, Tohoku University</li>
+          <li><b>Apr. 2023–Mar. 2024</b>JSPS Research Fellow (DC2)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <p class="eyebrow"><span class="publications-heading"><span data-i18n="ja">研究</span><span data-i18n="en">Research</span></span><span class="talks-heading"><span data-i18n="ja">学会発表</span><span data-i18n="en">Presentations</span></span></p>
+    <h2 class="section-title"><span class="publications-heading"><span data-i18n="ja">論文・内容要約</span><span data-i18n="en">Publications &amp; Summaries</span></span><span class="talks-heading"><span data-i18n="ja">学会発表</span><span data-i18n="en">Conference Talks</span></span></h2>
+
+    <div class="cv-block">
+
+    <h3 class="group-title"><span data-i18n="ja">受賞・研究奨励</span><span data-i18n="en">Awards</span></h3>
+    <ul class="plain-list awards">
+      <li><span class="year-badge">2025</span>外国語教育メディア学会(LET) 学会賞（論文賞）</li>
+      <li><span class="year-badge">2024</span>日本言語テスト学会(JLTA) 2024年度若手研究者助成事業－大友賢二奨励賞（小室竜也・黒川皐月）</li>
+      <li><span class="year-badge">2022</span>日本英語検定協会 英検研究助成 実践部門 入選（岡田龍平・小室竜也）</li>
+      <li><span class="year-badge">2021</span>次世代研究者挑戦的研究プログラム 研究奨励費等支給対象学生採用</li>
+      <li><span class="year-badge">2021</span>教科書研究センター 大学院生の教科書研究論文助成金</li>
+      <li><span class="year-badge">2019</span>日本英語検定協会 英検研究助成 研究部門 入選</li>
+    </ul>
+
+    <h3 class="group-title"><span data-i18n="ja">競争的資金</span><span data-i18n="en">Grants</span></h3>
+    <ul class="plain-list grants">
+      <li><span class="year-badge">2025–2029</span><span data-i18n="ja">基盤研究(B)「生成AI技術を活用した個別最適な学びを実現する英文読解テストの開発」（卯城祐司・小室竜也・濱田彰・星野由子、研究分担者）</span><span data-i18n="en">Grant-in-Aid for Scientific Research (B), "Developing an English reading test for personalized learning using generative AI" (Ushiro, Komuro, Hamada, Hoshino; Co-Investigator)</span></li>
+      <li><span class="year-badge">2025–2028</span><span data-i18n="ja">特別研究員奨励費(PD)「脳イメージングを用いた言語的性と学習の相互作用の検討」（研究代表者）</span><span data-i18n="en">JSPS Research Fellowship (PD), "The interaction between linguistic gender and learning: A brain imaging approach" (Principal Investigator)</span></li>
+      <li><span class="year-badge">2025–2028</span><span data-i18n="ja">若手研究「分野横断型アプローチによる英語冠詞の文法テストの妥当性検証」（研究代表者）</span><span data-i18n="en">Grant-in-Aid for Early-Career Scientists, "Validating a grammar test for English articles: A cross-disciplinary approach" (Principal Investigator)</span></li>
+      <li><span class="year-badge">2023–2025</span><span data-i18n="ja">特別研究員奨励費(DC2)「日本人英語学習者の発表語彙知識測定」（研究代表者）</span><span data-i18n="en">JSPS Research Fellowship (DC2), "Measuring productive vocabulary knowledge of Japanese EFL learners" (Principal Investigator)</span></li>
+    </ul>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="link-row">
+    <a href="https://researchmap.jp/Komuro-Ryuya" target="_blank" rel="noopener">researchmap</a>
+    <a href="https://github.com/Ryuya-dot-com" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://orcid.org/0000-0001-9205-0926" target="_blank" rel="noopener">ORCID</a>
+  </div>
+  <p class="copy">© 2026 Ryuya Komuro / 小室竜也</p>
+</footer>
+
+<script>
+  (function () {
+    var body = document.body;
+    var btn = document.getElementById('lang-toggle');
+    function apply(lang) {
+      body.setAttribute('data-active-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+      btn.textContent = lang === 'ja' ? 'EN' : '日本語';
+    }
+    var saved = 'ja';
+    try { saved = localStorage.getItem('site-lang') || 'ja'; } catch (e) {}
+    apply(saved);
+    btn.addEventListener('click', function () {
+      var next = body.getAttribute('data-active-lang') === 'ja' ? 'en' : 'ja';
+      apply(next);
+      try { localStorage.setItem('site-lang', next); } catch (e) {}
+    });
+
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+    var paperYears = Array.prototype.slice.call(document.querySelectorAll('[data-publication-year]'));
+    var emptyFilter = document.getElementById('empty-filter');
+    filterButtons.forEach(function (filterButton) {
+      filterButton.addEventListener('click', function () {
+        var filter = filterButton.getAttribute('data-filter');
+        var totalVisible = 0;
+        filterButtons.forEach(function (item) {
+          item.setAttribute('aria-pressed', item === filterButton ? 'true' : 'false');
+        });
+        paperYears.forEach(function (year) {
+          var visibleInYear = 0;
+          Array.prototype.slice.call(year.querySelectorAll('.pub-card')).forEach(function (paper) {
+            var keywords = (paper.getAttribute('data-keywords') || '').split(/\s+/);
+            var visible = filter === 'all' || keywords.indexOf(filter) !== -1;
+            paper.hidden = !visible;
+            if (visible) visibleInYear += 1;
+          });
+          year.hidden = visibleInYear === 0;
+          if (filter !== 'all' && visibleInYear > 0) year.open = true;
+          totalVisible += visibleInYear;
+        });
+        emptyFilter.classList.toggle('is-visible', totalVisible === 0);
+      });
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('a[href^="#paper-"]')).forEach(function (link) {
+      link.addEventListener('click', function () {
+        var target = document.querySelector(link.getAttribute('href'));
+        var parentYear = target && target.closest('details');
+        if (parentYear) parentYear.open = true;
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

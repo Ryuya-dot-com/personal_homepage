@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Complete publications by Ryuya Komuro / 小室竜也, with bilingual summaries, keywords, and DOI links.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Publications | Ryuya Komuro / 小室竜也</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #23262b;
+    --text-muted: #5b6169;
+    --primary: #1f3a5f;
+    --accent: #9c6b30;
+    --border: #e3e0d8;
+    --tag-bg: #f0ede5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c;
+      --surface: #1a1e25;
+      --text: #e7e5df;
+      --text-muted: #a7acb5;
+      --primary: #8fb2e0;
+      --accent: #d9b878;
+      --border: #2a2f38;
+      --tag-bg: #212630;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171c; --surface: #1a1e25; --text: #e7e5df; --text-muted: #a7acb5;
+    --primary: #8fb2e0; --accent: #d9b878; --border: #2a2f38; --tag-bg: #212630;
+  }
+  :root[data-theme="light"] {
+    --bg: #faf9f6; --surface: #ffffff; --text: #23262b; --text-muted: #5b6169;
+    --primary: #1f3a5f; --accent: #9c6b30; --border: #e3e0d8; --tag-bg: #f0ede5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .serif {
+    font-family: ui-serif, Georgia, "Hiragino Mincho ProN", serif;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  a { color: var(--primary); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: currentColor; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header.site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 920px; margin: 0 auto; gap: 16px; }
+  .brand { font-size: 1.05rem; font-weight: 600; }
+  nav.main-nav { display: flex; align-items: center; gap: 20px; font-size: 0.88rem; white-space: nowrap; }
+  nav.main-nav a { color: var(--text-muted); }
+  nav.main-nav a:hover { color: var(--primary); }
+  nav.main-nav a[aria-current="page"] { color: var(--text); font-weight: 650; border-bottom-color: var(--accent); }
+  #lang-toggle {
+    font: inherit; font-size: 0.85rem; cursor: pointer;
+    background: var(--tag-bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 14px;
+  }
+  #lang-toggle:hover { border-color: var(--primary); color: var(--primary); }
+  @media (max-width: 760px) {
+    .header-inner { position: relative; align-items: flex-start; flex-direction: column; gap: 9px; padding-bottom: 10px; }
+    nav.main-nav { width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 3px; scrollbar-width: thin; }
+    #lang-toggle { position: absolute; top: 9px; right: 24px; }
+  }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 74px; }
+  section:last-of-type { border-bottom: none; }
+  @media (max-width: 640px) { section { scroll-margin-top: 112px; } }
+  .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; font-weight: 600; }
+  h2.section-title { font-size: 1.55rem; margin: 0 0 24px; }
+
+  .hero { padding: 64px 0 48px; }
+  .avatar {
+    width: 108px; height: 108px; border-radius: 50%;
+    object-fit: cover; display: block;
+    margin-bottom: 22px;
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .hero h1 { font-size: 2rem; margin: 0 0 6px; }
+  .hero .position { color: var(--text-muted); font-size: 1rem; margin: 0 0 20px; }
+  .hero .bio { max-width: 62ch; }
+  .link-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+  .link-row a {
+    font-size: 0.88rem; padding: 7px 14px; border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+  }
+  .link-row a:hover { border-color: var(--primary); color: var(--primary); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 8px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+  h3.sub { font-size: 1rem; margin: 0 0 14px; color: var(--text); }
+  ul.timeline { list-style: none; margin: 0; padding: 0; }
+  ul.timeline li { padding: 0 0 12px 0; font-size: 0.94rem; color: var(--text-muted); }
+  ul.timeline li b { color: var(--text); display: block; font-weight: 500; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+  .tag { background: var(--tag-bg); color: var(--text-muted); font-size: 0.82rem; padding: 5px 12px; border-radius: 999px; }
+
+  .research-lead { max-width: 65ch; color: var(--text-muted); margin: -8px 0 26px; }
+  .record-counts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+  .record-count {
+    display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text-muted); font-size: 0.82rem;
+  }
+  .record-count strong { color: var(--text); font-size: 1rem; }
+
+  .featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .featured-grid { grid-template-columns: 1fr; } }
+  .featured-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 17px 18px; color: var(--text);
+  }
+  .featured-card:hover { border-color: var(--primary); }
+  .featured-card .featured-year { color: var(--accent); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; }
+  .featured-card .featured-title { display: block; margin-top: 6px; font-size: 0.91rem; line-height: 1.55; font-weight: 600; }
+  .featured-card .featured-why { display: block; margin-top: 7px; color: var(--text-muted); font-size: 0.8rem; line-height: 1.55; }
+
+  .filter-panel { margin: 38px 0 20px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .filter-label { margin: 0 0 10px; color: var(--text-muted); font-size: 0.82rem; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-btn {
+    font: inherit; font-size: 0.78rem; line-height: 1.2; cursor: pointer;
+    padding: 7px 11px; color: var(--text-muted); background: var(--tag-bg);
+    border: 1px solid transparent; border-radius: 999px;
+  }
+  .filter-btn:hover { color: var(--primary); border-color: var(--primary); }
+  .filter-btn[aria-pressed="true"] { color: var(--surface); background: var(--primary); border-color: var(--primary); }
+
+  .year-group { margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: clip; }
+  .year-group > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    cursor: pointer; padding: 15px 18px; color: var(--text); font-weight: 650; list-style: none;
+  }
+  .year-group > summary::-webkit-details-marker { display: none; }
+  .year-group > summary::after { content: "+"; color: var(--primary); font-size: 1.2rem; font-weight: 400; }
+  .year-group[open] > summary::after { content: "−"; }
+  .year-group[open] > summary { border-bottom: 1px solid var(--border); }
+  .year-count { color: var(--text-muted); font-size: 0.78rem; font-weight: 400; margin-left: auto; }
+  .year-content { padding: 0 18px; }
+  .pub-card { padding: 22px 0; border-bottom: 1px dashed var(--border); scroll-margin-top: 82px; }
+  .pub-card:last-child { border-bottom: none; }
+  .pub-citation { margin: 0; font-size: 0.9rem; line-height: 1.68; }
+  .pub-citation a { font-weight: 650; }
+  .pub-flags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .pub-flag { color: var(--accent); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.02em; }
+  .keyword-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+  .keyword { padding: 4px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--text-muted); font-size: 0.72rem; line-height: 1.35; }
+  .abstract-block { margin-top: 14px; padding: 13px 15px; background: var(--bg); border-left: 3px solid var(--border); border-radius: 0 8px 8px 0; }
+  .abstract-label { margin: 0 0 5px; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .abstract-block p:last-child { margin: 0; color: var(--text-muted); font-size: 0.84rem; line-height: 1.75; }
+  .archive-note { color: var(--text-muted); font-size: 0.8rem; margin: 16px 0 0; }
+  .empty-filter { display: none; color: var(--text-muted); font-size: 0.86rem; padding: 14px 0; }
+  .empty-filter.is-visible { display: block; }
+
+  .presentation-list { list-style: none; padding: 0; margin: 0; }
+  .presentation-list li { padding: 14px 0; border-bottom: 1px dashed var(--border); font-size: 0.86rem; line-height: 1.65; }
+  .presentation-list li:last-child { border-bottom: none; }
+  .presentation-list a { color: var(--text); }
+  .presentation-list a:hover { color: var(--primary); }
+  .presentation-date { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.76rem; }
+  [hidden] { display: none !important; }
+
+  h3.group-title { font-size: 1.05rem; margin: 36px 0 14px; }
+  ol.pub-list, ul.plain-list { margin: 0; padding: 0 0 0 1.3em; }
+  ol.pub-list li, ul.plain-list li { font-size: 0.93rem; margin-bottom: 12px; color: var(--text); }
+  ol.pub-list li::marker, ul.plain-list li::marker { color: var(--text-muted); }
+  .pub-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+  details.more { margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 16px; }
+  details.more summary { cursor: pointer; font-size: 0.9rem; color: var(--primary); font-weight: 500; }
+  details.more ul.plain-list { margin-top: 16px; }
+
+  .grants li, .awards li { font-size: 0.93rem; margin-bottom: 10px; }
+  .year-badge { color: var(--accent); font-weight: 600; margin-right: 6px; }
+
+  .proj-intro { max-width: 62ch; margin-bottom: 28px; color: var(--text-muted); }
+  .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 640px) { .proj-grid { grid-template-columns: 1fr; } }
+  .proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .proj-card .name { font-weight: 600; font-size: 0.98rem; }
+  .proj-card .name a { color: var(--text); }
+  .proj-card .name a:hover { color: var(--primary); }
+  .proj-card .desc { font-size: 0.86rem; color: var(--text-muted); margin: 8px 0 12px; min-height: 2.6em; }
+  .lang-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-muted); }
+  .lang-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot, var(--accent)); display: inline-block; }
+  .proj-more { margin-top: 24px; font-size: 0.9rem; }
+
+  .home-gateway { padding-top: 38px; }
+  .gateway-intro { max-width: 64ch; color: var(--text-muted); margin: 0 0 24px; }
+  .gateway-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gateway-card { display: block; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); }
+  .gateway-card:hover { border-color: var(--primary); }
+  .gateway-card .gateway-kicker { display: block; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+  .gateway-card .gateway-title { display: block; margin-top: 5px; font-family: ui-serif, Georgia, "Hiragino Mincho ProN", serif; font-size: 1.08rem; font-weight: 650; }
+  .gateway-card .gateway-desc { display: block; margin-top: 7px; color: var(--text-muted); font-size: 0.82rem; line-height: 1.65; }
+  @media (max-width: 640px) { .gateway-grid { grid-template-columns: 1fr; } }
+
+  .project-section-title { margin: 40px 0 14px; font-size: 1.1rem; }
+  .proj-card.featured { grid-column: span 2; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .proj-card .status { display: inline-block; margin-bottom: 9px; color: var(--accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .proj-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .proj-actions a { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid var(--border); border-radius: 7px; color: var(--text); font-size: 0.77rem; }
+  .proj-actions a.primary { color: var(--surface); background: var(--primary); border-color: var(--primary); }
+  .proj-actions a:hover { color: var(--primary); border-color: var(--primary); }
+  .proj-actions a.primary:hover { color: var(--surface); filter: brightness(1.08); }
+  .project-note { margin-top: 12px; color: var(--text-muted); font-size: 0.76rem; }
+
+  body.page-home #research,
+  body.page-home #projects { display: none; }
+  body.page-publications #about,
+  body.page-publications #projects,
+  body.page-publications .cv-block,
+  body.page-publications .talks-block,
+  body.page-publications .home-gateway { display: none; }
+  body.page-talks #about,
+  body.page-talks #projects,
+  body.page-talks .publication-block,
+  body.page-talks .cv-block,
+  body.page-talks .home-gateway { display: none; }
+  body.page-cv #projects,
+  body.page-cv .publication-block,
+  body.page-cv .talks-block,
+  body.page-cv .home-gateway { display: none; }
+  body.page-cv #research > .eyebrow,
+  body.page-cv #research > .section-title { display: none; }
+  body.page-projects #about,
+  body.page-projects #research,
+  body.page-projects .home-gateway { display: none; }
+  body:not(.page-home) .home-gateway { display: none; }
+  body.page-talks #research > .section-title .publications-heading,
+  body.page-talks #research > .eyebrow .publications-heading { display: none; }
+  body:not(.page-talks) .talks-heading { display: none; }
+  @media (max-width: 640px) { .proj-card.featured { grid-column: span 1; } }
+
+  footer { padding: 40px 0 60px; }
+  footer .link-row a { font-size: 0.85rem; }
+  footer .copy { margin-top: 24px; font-size: 0.8rem; color: var(--text-muted); }
+
+  [data-i18n="en"] { display: none; }
+  body[data-active-lang="en"] [data-i18n="ja"] { display: none; }
+  body[data-active-lang="en"] [data-i18n="en"] { display: revert; }
+</style>
+</head>
+<body class="page-publications">
+
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand serif">
+      <span data-i18n="ja">小室竜也</span><span data-i18n="en">Ryuya Komuro</span>
+    </div>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="publications.html" aria-current="page">Publications</a>
+      <a href="talks.html">Talks</a>
+      <a href="cv.html">CV</a>
+      <a href="projects.html">Projects</a>
+      <button id="lang-toggle" type="button" aria-label="switch language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="research">
+    <p class="eyebrow"><span class="publications-heading"><span data-i18n="ja">研究</span><span data-i18n="en">Research</span></span><span class="talks-heading"><span data-i18n="ja">学会発表</span><span data-i18n="en">Presentations</span></span></p>
+    <h2 class="section-title"><span class="publications-heading"><span data-i18n="ja">論文・内容要約</span><span data-i18n="en">Publications &amp; Summaries</span></span><span class="talks-heading"><span data-i18n="ja">学会発表</span><span data-i18n="en">Conference Talks</span></span></h2>
+
+    <div class="publication-block">
+
+    <p class="research-lead" data-i18n="ja">researchmapに登録された論文17件を全件収録しています。各論文は本文または出版社・学会の公式要旨を確認し、研究目的・方法・主要結果を日英で要約しました。</p>
+    <p class="research-lead" data-i18n="en">This page covers all 17 papers listed on researchmap. Each paper has been checked against the full text or an official publisher or society abstract and is summarized in both Japanese and English.</p>
+    <div class="record-counts" aria-label="Research record counts">
+      <span class="record-count"><strong>17</strong><span data-i18n="ja">論文</span><span data-i18n="en">papers</span></span>
+      <span class="record-count"><span data-i18n="ja">更新：2026年8月9日</span><span data-i18n="en">Updated: Aug. 9, 2026</span></span>
+    </div>
+
+    <div class="tags" aria-label="Research interests">
+      <span class="tag">語彙学習 / Vocabulary Acquisition</span>
+      <span class="tag">第二言語読解 / L2 Reading</span>
+      <span class="tag">言語テスティング / Language Testing</span>
+      <span class="tag">心理測定 / Psychometrics</span>
+      <span class="tag">英語教育 / English Education</span>
+    </div>
+
+    <h3 class="group-title"><span data-i18n="ja">代表論文</span><span data-i18n="en">Featured Publications</span></h3>
+    <div class="featured-grid">
+      <a class="featured-card" href="#paper-mfrmr"><span class="featured-year">2026 · APPLIED PSYCHOLOGICAL MEASUREMENT</span><span class="featured-title">mfrmr: Estimation and Diagnostics for Many-Facet Measurement Models in R</span><span class="featured-why"><span data-i18n="ja">多相ラッシュ測定の推定・診断・報告を統合したRパッケージ論文</span><span data-i18n="en">An R package paper integrating estimation, diagnostics, and reporting for many-facet measurement</span></span></a>
+      <a class="featured-card" href="#paper-multiple-texts"><span class="featured-year">2026 · LANGUAGE TESTING</span><span class="featured-title">Question-answering processes in reading multiple texts in a second language</span><span class="featured-why"><span data-i18n="ja">視線計測と思考発話を統合し、複数文章読解の解答過程を解明</span><span data-i18n="en">Eye tracking and think-aloud evidence on second-language multiple-text reading</span></span></a>
+      <a class="featured-card" href="#paper-let-2024"><span class="featured-year">2024 · LANGUAGE EDUCATION &amp; TECHNOLOGY</span><span class="featured-title">Comparing gap-filling and multiple-choice gloss based on the involvement load hypothesis</span><span class="featured-why"><span data-i18n="ja">2025年度LET学会賞（論文賞）受賞</span><span data-i18n="en">Winner of the 2025 LET Society Best Paper Award</span></span></a>
+      <a class="featured-card" href="#paper-ivl-formula"><span class="featured-year">2023 · JACET JOURNAL</span><span class="featured-title">An empirical examination of incidental vocabulary learning formula</span><span class="featured-why"><span data-i18n="ja">文産出課題を用いて付随的語彙学習の予測理論を実証比較</span><span data-i18n="en">An empirical comparison of theoretical predictions for incidental vocabulary learning</span></span></a>
+    </div>
+
+    <div class="filter-panel">
+      <p class="filter-label"><span data-i18n="ja">論文をキーワードで絞り込む</span><span data-i18n="en">Filter papers by keyword</span></p>
+      <div class="filter-bar" role="group" aria-label="Publication keyword filters">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true"><span data-i18n="ja">すべて</span><span data-i18n="en">All</span></button>
+        <button class="filter-btn" type="button" data-filter="psychometrics" aria-pressed="false"><span data-i18n="ja">心理測定</span><span data-i18n="en">Psychometrics</span></button>
+        <button class="filter-btn" type="button" data-filter="testing" aria-pressed="false"><span data-i18n="ja">言語テスティング</span><span data-i18n="en">Language Testing</span></button>
+        <button class="filter-btn" type="button" data-filter="vocabulary" aria-pressed="false"><span data-i18n="ja">語彙習得</span><span data-i18n="en">Vocabulary</span></button>
+        <button class="filter-btn" type="button" data-filter="reading" aria-pressed="false"><span data-i18n="ja">第二言語読解</span><span data-i18n="en">L2 Reading</span></button>
+        <button class="filter-btn" type="button" data-filter="writing" aria-pressed="false"><span data-i18n="ja">ライティング</span><span data-i18n="en">Writing</span></button>
+        <button class="filter-btn" type="button" data-filter="corpus" aria-pressed="false"><span data-i18n="ja">コーパス</span><span data-i18n="en">Corpus</span></button>
+      </div>
+    </div>
+
+    <h3 class="group-title"><span data-i18n="ja">論文一覧・内容要約</span><span data-i18n="en">All Papers &amp; Summaries</span></h3>
+    <p class="empty-filter" id="empty-filter"><span data-i18n="ja">該当する論文はありません。</span><span data-i18n="en">No papers match this keyword.</span></p>
+
+    <details class="year-group" data-publication-year open>
+      <summary><span>2026</span><span class="year-count"><span data-i18n="ja">2件</span><span data-i18n="en">2 papers</span></span></summary>
+      <div class="year-content">
+        <article class="pub-card" id="paper-mfrmr" data-keywords="psychometrics testing software">
+          <p class="pub-citation">Komuro, R. (2026). <a href="https://journals.sagepub.com/doi/10.1177/01466216261470436" target="_blank" rel="noopener">mfrmr: Estimation and Diagnostics for Many-Facet Measurement Models in R</a>. <i>Applied Psychological Measurement</i>. <a href="https://doi.org/10.1177/01466216261470436" target="_blank" rel="noopener">doi:10.1177/01466216261470436</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span><span class="pub-flag"><span data-i18n="ja">筆頭・責任著者</span><span data-i18n="en">Lead &amp; corresponding author</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">多相ラッシュ測定</span><span data-i18n="en">Many-facet Rasch measurement</span></span><span class="keyword"><span data-i18n="ja">評価者媒介型評価</span><span data-i18n="en">Rater-mediated assessment</span></span><span class="keyword"><span data-i18n="ja">順序反応モデル</span><span data-i18n="en">Ordered-response models</span></span><span class="keyword">R package</span><span class="keyword"><span data-i18n="ja">心理測定</span><span data-i18n="en">Psychometrics</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>評価者を介する順序尺度データを扱う多相測定モデルのためのRパッケージ「mfrmr」を提示する。任意のファセット、RSM・PCMと有界GPCM拡張、周辺・同時最尤推定に対応し、適合度診断、アンカリング、リンキング、バイアス／DIF検査、報告までを一貫して実行できる。再現可能な入出力例も提供し、測定実務の透明性を高める。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>This program paper introduces <i>mfrmr</i>, an R package for many-facet measurement of rater-mediated ordered responses. It supports arbitrary facets, rating-scale and partial-credit models, a bounded generalized partial-credit extension, and both marginal and joint maximum-likelihood estimation. The package connects estimation with fit diagnostics, anchoring and linking, bias and differential-item-functioning analyses, and reporting. Reproducible sample inputs and outputs demonstrate a transparent workflow, making advanced many-facet modeling more accessible for researchers and practitioners who need to separate examinee ability from rater, task, and other facet effects.</p></div>
+        </article>
+
+        <article class="pub-card" id="paper-multiple-texts" data-keywords="reading testing eye-tracking think-aloud">
+          <p class="pub-citation">Hijikata, Y., Hoshino, Y., Shimizu, H., Komuro, R., Mizugaki, R., Ogiso, T., Tando, K., Hanawa, C., &amp; Ushiro, Y. (2026). <a href="https://journals.sagepub.com/doi/10.1177/02655322251406888" target="_blank" rel="noopener">Question-answering processes in reading multiple texts in a second language: Evidence from eye tracking and think-aloud protocols</a>. <i>Language Testing</i>. <a href="https://doi.org/10.1177/02655322251406888" target="_blank" rel="noopener">doi:10.1177/02655322251406888</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">複数文章読解</span><span data-i18n="en">Multiple-text reading</span></span><span class="keyword"><span data-i18n="ja">視線計測</span><span data-i18n="en">Eye tracking</span></span><span class="keyword"><span data-i18n="ja">思考発話法</span><span data-i18n="en">Think-aloud protocols</span></span><span class="keyword"><span data-i18n="ja">設問形式</span><span data-i18n="en">Question type</span></span><span class="keyword"><span data-i18n="ja">言語テスティング</span><span data-i18n="en">Language testing</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>日本人EFL学習者を対象に、複数文章読解の解答過程を視線計測（38名）と思考発話（30名）で検討した。文章間設問は文章内設問より読みを均等化し、解答関連文への依存を弱めた。共通点を問う設問より相違点設問で深い処理と多様な方略が生じ、誤答者ほど読み戻しが多かった。設問形式が文章構造知識の利用を左右することを示す。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Two studies examined how Japanese EFL learners answer questions about multiple texts. In Experiment 1, 38 university students read 16 text pairs while their eye movements were recorded; Experiment 2 used think-aloud protocols with 30 learners. Intra- and intertextual questions shared many processes, but intertextual questions produced more evenly distributed reading and less dependence on answer-bearing sentences. Difference questions elicited deeper engagement and more varied strategies than similarity questions, while incorrect responders made more look-backs. The findings show that question type shapes how readers deploy text-structure knowledge and integrate information across documents.</p></div>
+        </article>
+      </div>
+    </details>
+
+    <details class="year-group" data-publication-year>
+      <summary><span>2025</span><span class="year-count"><span data-i18n="ja">2件</span><span data-i18n="en">2 papers</span></span></summary>
+      <div class="year-content">
+        <article class="pub-card" data-keywords="testing writing vocabulary corpus toeic">
+          <p class="pub-citation">卯城祐司・小室竜也 (2025). <a href="https://group.iibc-global.org/hubfs/page/data-resources/8_J.pdf?hsLang=ja" target="_blank" rel="noopener">TOEIC® Programの大学・高校における活用について―語彙の洗練性指標および複雑性指標に基づく分析と学習指導要領との関連性から―</a>. 国際ビジネスコミュニケーション協会.</p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">招待論文</span><span data-i18n="en">Invited paper</span></span></div>
+          <div class="keyword-list"><span class="keyword">TOEIC® S&amp;W</span><span class="keyword">TOEIC Bridge®</span><span class="keyword"><span data-i18n="ja">語彙の洗練性</span><span data-i18n="en">Lexical sophistication</span></span><span class="keyword"><span data-i18n="ja">統語的複雑性</span><span data-i18n="en">Syntactic complexity</span></span><span class="keyword"><span data-i18n="ja">学習指導要領</span><span data-i18n="en">Curriculum alignment</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>TOEIC S&amp;WおよびTOEIC Bridge S&amp;Wの高得点モデル解答を、語彙の洗練性・多様性と統語的複雑性から分析し、学習指導要領との対応を検討した。高評価解答の中心は約3,000語レベルの高頻度語で、上位テストでは難語よりも語数・語彙の多様性・構文の複雑さが増す。基礎語彙と基本構文を目的に応じ柔軟に使う重要性を示す。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>This report analyzes high-scoring model responses from TOEIC Speaking and Writing and TOEIC Bridge Speaking and Writing in relation to lexical sophistication, lexical diversity, syntactic complexity, and Japan’s curriculum guidelines. Most vocabulary in the model answers comes from roughly the 3,000 most frequent word families and CEFR A1-level vocabulary. The higher-level test contains longer responses, more diverse vocabulary, and more complex syntax, but not simply rarer words. The findings emphasize flexible, context-appropriate use of basic vocabulary and structures and show broad alignment between test tasks, curriculum goals, and CEFR Can-Do descriptors.</p></div>
+        </article>
+
+        <article class="pub-card" data-keywords="testing psychometrics toeic four-skills">
+          <p class="pub-citation">卯城祐司・小室竜也 (2025). <a href="https://group.iibc-global.org/hubfs/page/data-resources/document-09.pdf?hsLang=ja" target="_blank" rel="noopener">英語4技能テストにおける受験者能力の推定：TOEIC L&amp;R・S&amp;WおよびTOEIC Bridge L&amp;R・S&amp;Wのデータを用いて</a>. 国際ビジネスコミュニケーション協会.</p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">招待論文</span><span data-i18n="en">Invited paper</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">英語4技能</span><span data-i18n="en">Four language skills</span></span><span class="keyword"><span data-i18n="ja">項目反応理論</span><span data-i18n="en">Item response theory</span></span><span class="keyword"><span data-i18n="ja">潜在能力</span><span data-i18n="en">Latent ability</span></span><span class="keyword"><span data-i18n="ja">クラスター分析</span><span data-i18n="en">Cluster analysis</span></span><span class="keyword">TOEIC® Program</span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>TOEICおよびTOEIC BridgeのL&amp;R・S&amp;Wを受験した共通受験者データから、項目反応理論等を用いて4技能の潜在能力を推定した。技能間には中程度の正の相関があり、受験者は概ね高・中・低の3群に分かれたが、特に低能力群でスピーキングが相対的に弱かった。受容技能だけでなく産出技能を併測し、学習者別の技能構成を診断する必要性を示す。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Using common-person data from TOEIC and TOEIC Bridge Listening and Reading and Speaking and Writing tests, this report estimates latent ability in all four language skills with item-response and generalized mixed-model approaches. The four abilities are moderately and positively related, yet cluster analysis identifies broadly high-, middle-, and low-ability profiles with distinct productive-skill patterns. Speaking is especially weak in the lower-ability cluster, whereas it is a relative strength among higher-ability examinees. The study supports combining receptive and productive assessments to diagnose individual skill configurations and to target instruction, while treating age-related patterns in the Bridge sample cautiously.</p></div>
+        </article>
+      </div>
+    </details>
+
+    <details class="year-group" data-publication-year>
+      <summary><span>2024</span><span class="year-count"><span data-i18n="ja">1件</span><span data-i18n="en">1 paper</span></span></summary>
+      <div class="year-content">
+        <article class="pub-card" id="paper-let-2024" data-keywords="vocabulary testing psychometrics bayesian">
+          <p class="pub-citation">Komuro, R. (2024). <a href="https://doi.org/10.24539/let.61.0_59" target="_blank" rel="noopener">Comparing gap-filling and multiple-choice gloss based on the involvement load hypothesis: A Bayesian estimation of homogeneity</a>. <i>Language Education &amp; Technology</i>, 61, 59–80. <a href="https://doi.org/10.24539/let.61.0_59" target="_blank" rel="noopener">doi:10.24539/let.61.0_59</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span><span class="pub-flag"><span data-i18n="ja">筆頭・責任著者</span><span data-i18n="en">Lead &amp; corresponding author</span></span><span class="pub-flag"><span data-i18n="ja">2025年度LET学会賞（論文賞）</span><span data-i18n="en">2025 LET Best Paper Award</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">関与負荷仮説</span><span data-i18n="en">Involvement Load Hypothesis</span></span><span class="keyword"><span data-i18n="ja">付随的語彙学習</span><span data-i18n="en">Incidental vocabulary learning</span></span><span class="keyword"><span data-i18n="ja">空所補充</span><span data-i18n="en">Gap filling</span></span><span class="keyword"><span data-i18n="ja">多肢選択注釈</span><span data-i18n="en">Multiple-choice gloss</span></span><span class="keyword"><span data-i18n="ja">ベイズ推定</span><span data-i18n="en">Bayesian estimation</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>関与負荷が等しいと理論上予測される文作成型・文レベル空所補充・多肢選択注釈を、大学生59名と低頻度名詞5語で比較した。ベイズ分析では、課題間に実質的差があるとも同等であるとも十分に支持できなかった。関与負荷の合計値だけでは課題効果を説明しきれず、産出範囲や検索過程など未考慮の課題特性を組み込む必要性を示す。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>This study tested a key prediction of the Involvement Load Hypothesis by comparing three tasks assigned the same involvement load: composition-level gap filling, sentence-level gap filling, and multiple-choice glosses. Fifty-nine university students learned five low-frequency nouns under one condition. Bayesian analyses provided neither convincing evidence of meaningful differences nor sufficient evidence that the conditions were practically equivalent. The inconclusive homogeneity result suggests that a summed involvement-load score may omit task properties that matter for vocabulary learning, such as the scope of production and the nature of search and evaluation, and motivates more precise task-level theorizing.</p></div>
+        </article>
+      </div>
+    </details>
+
+    <details class="year-group" data-publication-year>
+      <summary><span>2023</span><span class="year-count"><span data-i18n="ja">4件</span><span data-i18n="en">4 papers</span></span></summary>
+      <div class="year-content">
+        <article class="pub-card" data-keywords="reading eye-tracking think-aloud">
+          <p class="pub-citation">Ogiso, T., Komuro, R., Nahatame, S., Mizugaki, R., Tando, K., Mikami, Y., &amp; Ushiro, Y. (2023). <a href="https://doi.org/10.20581/arele.34.0_65" target="_blank" rel="noopener">Effects of image instruction on coherent understanding of the protagonist and spatial information during narrative reading for learners of English as a foreign language</a>. <i>ARELE</i>, 34, 65–80. <a href="https://doi.org/10.20581/arele.34.0_65" target="_blank" rel="noopener">doi:10.20581/arele.34.0_65</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">物語文読解</span><span data-i18n="en">Narrative reading</span></span><span class="keyword"><span data-i18n="ja">心的イメージ</span><span data-i18n="en">Mental imagery</span></span><span class="keyword"><span data-i18n="ja">状況モデル</span><span data-i18n="en">Situation models</span></span><span class="keyword"><span data-i18n="ja">登場人物</span><span data-i18n="en">Protagonist</span></span><span class="keyword"><span data-i18n="ja">空間的一貫性</span><span data-i18n="en">Spatial coherence</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>日本人大学生39名が、登場人物または空間情報に整合・不整合を含む英文物語を読み、思考発話を行った。場面を心的にイメージする教示は、英語熟達度にかかわらず登場人物情報の一貫した理解を促した一方、空間情報には同様の効果がなかった。読解教示の効果は状況モデルの次元ごとに異なり、単一の方略として一様には働かないことを示す。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Thirty-nine Japanese university EFL learners read narratives containing consistent or inconsistent protagonist and spatial information while producing think-aloud protocols. Instructions to form mental images improved coherent understanding of protagonist information regardless of English proficiency, but did not produce the same benefit for spatial information. The contrast indicates that visualization does not uniformly strengthen every dimension of a situation model. Instead, instructional effects depend on what kind of coherence readers must maintain. The study therefore refines pedagogical claims about imagery by showing where it helps and where additional, dimension-specific support may be needed.</p></div>
+        </article>
+
+        <article class="pub-card" data-keywords="testing vocabulary corpus toeic">
+          <p class="pub-citation">卯城祐司・小室竜也 (2023). <a href="https://www.iibc-global.org/hubfs/library/default/toeic/official_data/lr/research_02/pdf/7_J.pdf" target="_blank" rel="noopener">令和4年度の新課程英語教科書コーパスおよび共通テストコーパスに基づくTOEIC® Listening and Reading Test／TOEIC Bridge® Listening and Reading Testsの語彙の特徴</a>. <i>TOEIC Research Report</i>, 1–40.</p>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">教科書コーパス</span><span data-i18n="en">Textbook corpus</span></span><span class="keyword">TOEIC® L&amp;R</span><span class="keyword">TOEIC Bridge®</span><span class="keyword"><span data-i18n="ja">語彙カバー率</span><span data-i18n="en">Lexical coverage</span></span><span class="keyword"><span data-i18n="ja">特徴語</span><span data-i18n="en">Keyness</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>新課程の中学・高校英語教科書、大学入学共通テスト、TOEIC L&amp;R、TOEIC Bridge L&amp;Rのコーパスを比較した。教科書語彙の平均カバー率はBridgeで最も高く、共通テスト、TOEIC L&amp;Rの順に低下し、語彙難度も同じ順で上昇した。高頻度基礎語と定型表現の習得が試験間の橋渡しとなり、TOEICでは職業・ビジネス等の領域語彙も重要になる。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>This corpus study compares vocabulary in newly authorized junior- and senior-high-school English textbooks, Japan’s Common Test, TOEIC Listening and Reading, and TOEIC Bridge Listening and Reading. Textbook vocabulary covered TOEIC Bridge most strongly, followed by the Common Test and then TOEIC L&amp;R; estimated lexical difficulty followed the reverse order. The analysis highlights high-frequency basic vocabulary and recurring multiword sequences as a bridge across school learning and external assessments. It also identifies domain-specific items in TOEIC, including career, business, and electronic-communication vocabulary, offering concrete guidance for curriculum alignment and test preparation.</p></div>
+        </article>
+
+        <article class="pub-card" id="paper-ivl-formula" data-keywords="vocabulary writing testing">
+          <p class="pub-citation">Komuro, R. (2023). <a href="https://doi.org/10.32234/jacetjournal.67.0_13" target="_blank" rel="noopener">An empirical examination of incidental vocabulary learning formula: Comparison between sentence- and composition-writing tasks</a>. <i>JACET Journal</i>, 67, 13–31. <a href="https://doi.org/10.32234/jacetjournal.67.0_13" target="_blank" rel="noopener">doi:10.32234/jacetjournal.67.0_13</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span><span class="pub-flag"><span data-i18n="ja">筆頭・責任著者</span><span data-i18n="en">Lead &amp; corresponding author</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">付随的語彙学習</span><span data-i18n="en">Incidental vocabulary learning</span></span><span class="keyword"><span data-i18n="ja">文産出課題</span><span data-i18n="en">Writing tasks</span></span><span class="keyword"><span data-i18n="ja">関与負荷仮説</span><span data-i18n="en">Involvement Load Hypothesis</span></span><span class="keyword">IVL formula</span><span class="keyword"><span data-i18n="ja">語彙サイズ</span><span data-i18n="en">Vocabulary size</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>日本人大学生48名を対象に、文作成と作文という二つの産出課題による新語学習を比較した。関与負荷仮説は両課題の同等性を予測するが、付随的語彙学習式は作文の優位を予測する。結果は作文課題の高い保持を示し、後者を支持した。受容語彙サイズによる調整効果は見られず、語彙学習では課題内で新語を使用する広がりも重要であることを示す。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Forty-eight lower- and intermediate-proficiency Japanese university students learned unfamiliar words through sentence-writing and composition-writing tasks. The Involvement Load Hypothesis predicted equal learning because the tasks carried the same load, whereas an incidental vocabulary learning formula predicted an advantage for composition. Retention was higher after the composition task, supporting the latter prediction. Receptive vocabulary size did not significantly moderate the difference. The findings suggest that how broadly learners must integrate and reuse a new word within a meaningful written product contributes to learning beyond the need, search, and evaluation components represented by involvement load alone.</p></div>
+        </article>
+
+        <article class="pub-card" data-keywords="vocabulary reading testing">
+          <p class="pub-citation">小室竜也・岡田龍平 (2023). <a href="https://www.eiken.or.jp/center_for_research/pdf/bulletin/vol35/vol_35_p155-p165.pdf" target="_blank" rel="noopener">未知語推測トレーニングの効果：品詞への注目を促す明示的指導を通して</a>. <i>STEP Bulletin</i>, 35, 155–165.</p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">筆頭著者</span><span data-i18n="en">Lead author</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">未知語推測</span><span data-i18n="en">Lexical inferencing</span></span><span class="keyword"><span data-i18n="ja">品詞</span><span data-i18n="en">Part of speech</span></span><span class="keyword"><span data-i18n="ja">文脈手掛かり</span><span data-i18n="en">Contextual cues</span></span><span class="keyword"><span data-i18n="ja">明示的指導</span><span data-i18n="en">Explicit instruction</span></span><span class="keyword"><span data-i18n="ja">語彙指導</span><span data-i18n="en">Vocabulary instruction</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>英文中の未知語を推測する指導として、語形から品詞を特定する形式重視トレーニングと、文脈手掛かりから意味を絞る意味重視トレーニングを比較した。事前・事後テストでは両群とも推測成績が向上したが、訓練方式間の差は確認されなかった。品詞への明示的注意は実践可能な支援となる一方、背景知識や熟達度なども推測成功に関わることを示唆する。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>This classroom-oriented study compared two approaches to training Japanese EFL learners to infer unknown word meanings while reading. One emphasized form by explicitly identifying part of speech; the other emphasized meaning by locating and integrating contextual cues. Performance improved from pretest to posttest in both groups, but the two training approaches did not differ reliably. Explicit attention to grammatical category can therefore be a practical component of inferencing instruction, although it was not superior on its own. The authors also note that background knowledge, proficiency, and other learner characteristics may contribute to successful guessing and should be considered in future instruction and research.</p></div>
+        </article>
+      </div>
+    </details>
+
+    <details class="year-group" data-publication-year>
+      <summary><span>2022</span><span class="year-count"><span data-i18n="ja">2件</span><span data-i18n="en">2 papers</span></span></summary>
+      <div class="year-content">
+        <article class="pub-card" data-keywords="reading think-aloud">
+          <p class="pub-citation">Ushiro, Y., Hosoda, M., Komuro, R., Mori, Y., &amp; Nishi, T. (2022). <a href="https://doi.org/10.32234/jacetjournal.66.0_113" target="_blank" rel="noopener">Quantitative and qualitative effects of the reading goal on the monitoring of global causal coherence in L2 reading</a>. <i>JACET Journal</i>, 66, 113–132. <a href="https://doi.org/10.32234/jacetjournal.66.0_113" target="_blank" rel="noopener">doi:10.32234/jacetjournal.66.0_113</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">読解目標</span><span data-i18n="en">Reading goal</span></span><span class="keyword"><span data-i18n="ja">因果的一貫性</span><span data-i18n="en">Causal coherence</span></span><span class="keyword"><span data-i18n="ja">思考発話法</span><span data-i18n="en">Think-aloud protocols</span></span><span class="keyword"><span data-i18n="ja">推論生成</span><span data-i18n="en">Inference generation</span></span><span class="keyword"><span data-i18n="ja">一貫性基準</span><span data-i18n="en">Standards of coherence</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>日本人大学生が、まず内容理解、次に因果関係把握を目標として物語文を読み、思考発話を行った。因果目標は大域的な因果的不整合の検出成功率を量的には高めなかったが、成功時に推論生成が果たす役割を強めた。読解目標は結果を直ちに変えるより、監視に至る処理経路を質的に変える可能性があり、二段階の一貫性基準モデルを提案する。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Japanese university students read narratives first with a general comprehension goal and later with an explicit goal of understanding causal relations, verbalizing their thoughts during reading. The causal goal did not quantitatively increase successful monitoring of global causal inconsistencies. Qualitatively, however, inference generation played a larger role when monitoring succeeded under the causal goal. Reading goals may therefore alter the route through which readers seek coherence before they measurably alter the final detection outcome. The authors use this distinction to propose a two-stage account of standards of coherence and to clarify why goal manipulations sometimes yield weak aggregate effects in L2 reading.</p></div>
+        </article>
+
+        <article class="pub-card" data-keywords="reading think-aloud instruction">
+          <p class="pub-citation">Ushiro, Y., Ogiso, T., Komuro, R., Nahatame, S., Mizugaki, R., Tando, K., &amp; Mikami, Y. (2022). <a href="https://doi.org/10.20581/arele.33.0_65" target="_blank" rel="noopener">Effects of reading instruction on maintaining coherence of protagonist, temporality, and spatiality in narrative reading</a>. <i>ARELE</i>, 33, 65–80. <a href="https://doi.org/10.20581/arele.33.0_65" target="_blank" rel="noopener">doi:10.20581/arele.33.0_65</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">読解教示</span><span data-i18n="en">Reading instruction</span></span><span class="keyword"><span data-i18n="ja">物語文</span><span data-i18n="en">Narratives</span></span><span class="keyword"><span data-i18n="ja">登場人物</span><span data-i18n="en">Protagonist</span></span><span class="keyword"><span data-i18n="ja">時間性</span><span data-i18n="en">Temporality</span></span><span class="keyword"><span data-i18n="ja">空間性</span><span data-i18n="en">Spatiality</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>物語場面をイメージする読解教示が、登場人物・時間・空間の一貫性維持に与える効果を思考発話で調べた。教示は空間的不整合の検出を促し、登場人物の不整合を解消する処理を増やしたが、時間次元には効果が見られなかった。同じ教示でも「検出」と「解消」、さらに状況モデルの次元によって働き方が異なるため、読解指導は対象情報に合わせて設計する必要がある。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>This study used think-aloud protocols to test whether imagery-oriented reading instruction helps EFL learners maintain coherence across protagonist, temporal, and spatial dimensions of narratives. Instruction increased detection of spatial inconsistencies and promoted resolution processes for protagonist inconsistencies, but produced no comparable effect for temporal information. Its benefit thus varied both by situation-model dimension and by processing stage: noticing a conflict is not the same as resolving it. The results argue against treating visualization as a general-purpose reading strategy and instead support instruction tailored to the specific information and coherence operation that learners need to manage.</p></div>
+        </article>
+      </div>
+    </details>
+
+    <details class="year-group" data-publication-year>
+      <summary><span>2021</span><span class="year-count"><span data-i18n="ja">3件</span><span data-i18n="en">3 papers</span></span></summary>
+      <div class="year-content">
+        <article class="pub-card" data-keywords="reading eye-tracking">
+          <p class="pub-citation">Ushiro, Y., Ogiso, T., Hosoda, M., Nahatame, S., Komuro, R., &amp; Nishi, T. (2021). <a href="https://doi.org/10.20581/arele.32.0_65" target="_blank" rel="noopener">How Japanese EFL readers maintain the local and global coherence of protagonist, intentionality, and causality in narratives: Evidence from eye movements</a>. <i>ARELE</i>, 32, 65–80. <a href="https://doi.org/10.20581/arele.32.0_65" target="_blank" rel="noopener">doi:10.20581/arele.32.0_65</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">局所的一貫性</span><span data-i18n="en">Local coherence</span></span><span class="keyword"><span data-i18n="ja">大域的一貫性</span><span data-i18n="en">Global coherence</span></span><span class="keyword"><span data-i18n="ja">視線計測</span><span data-i18n="en">Eye movements</span></span><span class="keyword"><span data-i18n="ja">意図性</span><span data-i18n="en">Intentionality</span></span><span class="keyword"><span data-i18n="ja">因果性</span><span data-i18n="en">Causality</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>日本人大学生39名が24の英文物語を読み、登場人物・意図・因果情報の局所的／大域的不整合への視線反応を分析した。読者は意図情報では局所・大域の双方、登場人物では局所的不整合を監視したが、因果情報では明確な監視を示さなかった。効果は主に初回通過後の読み戻しに現れ、L2読者の一貫性構築が遅い処理段階と情報次元に依存することを示す。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Thirty-nine Japanese university students read 24 English narratives while eye movements were recorded. The design crossed local versus global distance with inconsistencies involving the protagonist, intentionality, or causality. Readers monitored both local and global intentional coherence and local protagonist coherence, but showed no clear monitoring of causal inconsistencies. Effects appeared mainly in later look-backs rather than first-pass reading. The findings portray L2 coherence building as selective and delayed: readers do not automatically validate every situational dimension, and the availability of relevant information across the text affects which inconsistencies receive additional processing.</p></div>
+        </article>
+
+        <article class="pub-card" data-keywords="reading eye-tracking">
+          <p class="pub-citation">Ushiro, Y., Hosoda, M., Ogiso, T., Sasaki, Y., Kamimura, K., &amp; Komuro, R. (2021). <a href="https://doi.org/10.32234/jacetjournal.65.0_125" target="_blank" rel="noopener">The relationship between validation and comprehension in L2 readers: A perspective from different dimensions of situation models</a>. <i>JACET Journal</i>, 65, 125–142. <a href="https://doi.org/10.32234/jacetjournal.65.0_125" target="_blank" rel="noopener">doi:10.32234/jacetjournal.65.0_125</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">妥当性確認</span><span data-i18n="en">Validation</span></span><span class="keyword"><span data-i18n="ja">読解</span><span data-i18n="en">Comprehension</span></span><span class="keyword"><span data-i18n="ja">状況モデル</span><span data-i18n="en">Situation models</span></span><span class="keyword"><span data-i18n="ja">視線計測</span><span data-i18n="en">Eye tracking</span></span><span class="keyword"><span data-i18n="ja">再生課題</span><span data-i18n="en">Recall</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>日本人大学生が、登場人物・時間・空間のいずれかで後続文と整合／不整合となる物語を読み、視線計測と再生課題を行った。登場人物の不整合は妥当性確認されたが、時間・空間では確認されなかった。一方、整合条件の理解度には次元差がなかった。L2読解では、情報を理解することと、その整合性を検証することが独立しうることを実証した。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Japanese university students read narratives in which later information was consistent or inconsistent with an earlier context along protagonist, temporal, or spatial dimensions. Eye movements and a post-reading recall task separately assessed comprehension and validation. Participants validated protagonist inconsistencies but not temporal or spatial inconsistencies. In contrast, comprehension in consistent texts did not differ by dimension. The dissociation shows that understanding information does not guarantee that L2 readers will check its consistency with the developing situation model. Validation can therefore operate independently from comprehension, with readers’ standards of coherence determining which dimensions receive scrutiny.</p></div>
+        </article>
+
+        <article class="pub-card" data-keywords="vocabulary reading testing">
+          <p class="pub-citation">Komuro, R. (2021). <a href="https://doi.org/10.20581/arele.32.0_97" target="_blank" rel="noopener">L2 incidental vocabulary learning from gloss: Task-induced involvement load and contextual specificity</a>. <i>ARELE</i>, 32, 97–112. <a href="https://doi.org/10.20581/arele.32.0_97" target="_blank" rel="noopener">doi:10.20581/arele.32.0_97</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり・筆頭著者</span><span data-i18n="en">Peer reviewed · Lead author</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">付随的語彙学習</span><span data-i18n="en">Incidental vocabulary learning</span></span><span class="keyword"><span data-i18n="ja">注釈</span><span data-i18n="en">Glosses</span></span><span class="keyword"><span data-i18n="ja">文脈明示性</span><span data-i18n="en">Contextual specificity</span></span><span class="keyword"><span data-i18n="ja">関与負荷</span><span data-i18n="en">Involvement load</span></span><span class="keyword"><span data-i18n="ja">注意資源</span><span data-i18n="en">Attentional resources</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>未知語を誤誘導的・中立的・意味を特定しやすい文脈に置き、単一注釈と多肢選択注釈を組み合わせて学習を比較した。語への深い関与があれば、文脈の明示性にかかわらず脱文脈化テストで形態―意味結合が形成された一方、文脈の質は部分的な語彙発達に影響した。豊富な文脈情報も注意資源を消費しすぎると効果が弱まる可能性を論じる。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Target words appeared in misdirective, nondirective, or meaning-revealing contexts and received either single-meaning or multiple-choice glosses. When the task induced deep involvement with a word, learners formed decontextualized form–meaning connections regardless of contextual specificity. Context quality nevertheless affected partial lexical development, indicating that context and task demands shape different aspects of learning. The results are interpreted through limited attentional resources: richer contextual information can support vocabulary growth, but its benefit may diminish if processing the surrounding episode competes too strongly with attention to the word itself. Pedagogical elaboration should therefore be informative without becoming cognitively depleting.</p></div>
+        </article>
+      </div>
+    </details>
+
+    <details class="year-group" data-publication-year>
+      <summary><span>2020</span><span class="year-count"><span data-i18n="ja">3件</span><span data-i18n="en">3 papers</span></span></summary>
+      <div class="year-content">
+        <article class="pub-card" data-keywords="reading eye-tracking">
+          <p class="pub-citation">Ushiro, Y., Ogiso, T., Nahatame, S., Hosoda, M., Kamimura, K., Sasaki, Y., Komuro, R., Okada, R., &amp; Aoki, S. (2020). <a href="https://doi.org/10.20581/arele.31.0_97" target="_blank" rel="noopener">EFL readers’ understanding of protagonist, temporal, and spatial links in narrative: Evidence from eye tracking</a>. <i>ARELE</i>, 31, 97–112. <a href="https://doi.org/10.20581/arele.31.0_97" target="_blank" rel="noopener">doi:10.20581/arele.31.0_97</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり</span><span data-i18n="en">Peer reviewed</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">物語文読解</span><span data-i18n="en">Narrative reading</span></span><span class="keyword"><span data-i18n="ja">視線計測</span><span data-i18n="en">Eye tracking</span></span><span class="keyword"><span data-i18n="ja">登場人物</span><span data-i18n="en">Protagonist</span></span><span class="keyword"><span data-i18n="ja">時間情報</span><span data-i18n="en">Temporal information</span></span><span class="keyword"><span data-i18n="ja">空間情報</span><span data-i18n="en">Spatial information</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>日本人大学生39名が、登場人物・時間・空間情報のいずれかに整合／不整合を含む英文物語を読み、視線を計測した。初回読みではどの次元にも不整合効果が現れず、後の読み戻しで登場人物情報にのみ反応が見られた。L1読者と比べ、L2読者は状況モデルの複数次元を即時かつ均等には監視せず、中心的な登場人物情報を遅い段階で優先することを示す。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Thirty-nine Japanese university students read English narratives containing consistent or inconsistent links involving the protagonist, time, or space while their eye movements were recorded. No dimension produced a reliable inconsistency effect during initial processing. In later look-backs, however, readers responded to protagonist inconsistencies but not temporal or spatial ones. Compared with patterns commonly observed in first-language reading, the results suggest that EFL readers do not immediately and evenly monitor multiple dimensions of a developing situation model. They prioritize central protagonist information only at a later stage, revealing a selective and resource-sensitive route to narrative coherence.</p></div>
+        </article>
+
+        <article class="pub-card" data-keywords="vocabulary reading testing">
+          <p class="pub-citation">Komuro, R. (2020). <a href="https://doi.org/10.20581/arele.31.0_129" target="_blank" rel="noopener">Effects of L1 single and multiple-choice glosses in L2 reading on incidental vocabulary learning</a>. <i>ARELE</i>, 31, 129–144. <a href="https://doi.org/10.20581/arele.31.0_129" target="_blank" rel="noopener">doi:10.20581/arele.31.0_129</a></p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">査読あり・筆頭著者</span><span data-i18n="en">Peer reviewed · Lead author</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">母語注釈</span><span data-i18n="en">L1 glosses</span></span><span class="keyword"><span data-i18n="ja">多肢選択注釈</span><span data-i18n="en">Multiple-choice glosses</span></span><span class="keyword"><span data-i18n="ja">注釈位置</span><span data-i18n="en">Gloss position</span></span><span class="keyword"><span data-i18n="ja">付随的語彙学習</span><span data-i18n="en">Incidental vocabulary learning</span></span><span class="keyword"><span data-i18n="ja">語彙サイズ</span><span data-i18n="en">Vocabulary size</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>日本人大学生29名が、単一意味／多肢選択と本文直後／ページ下部を組み合わせた4種類の母語注釈付き英文を読み、予告なし保持テストを受けた。文脈から意味を選ぶ多肢選択注釈は、意味を直接示す単一注釈より新語保持に有効だった。また語彙サイズが大きい学習者ほど注釈付き文脈から学びやすく、注釈設計と学習者特性の相互作用を示した。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Twenty-nine Japanese university students read English texts under four L1 gloss conditions crossing gloss type and location: a single supplied meaning or multiple-choice meanings, placed immediately after the word or at the bottom of the page. An unexpected retention test showed that multiple-choice glosses produced better incidental vocabulary learning than single glosses. Learners with larger vocabularies also benefited more from glossed contexts. The study indicates that requiring readers to evaluate possible meanings can deepen lexical processing, while the effectiveness of contextual support depends partly on existing lexical knowledge. Gloss design should therefore consider both cognitive engagement and learner readiness.</p></div>
+        </article>
+
+        <article class="pub-card" data-keywords="writing vocabulary corpus testing">
+          <p class="pub-citation">小室竜也 (2020). <a href="https://www.eiken.or.jp/center_for_research/pdf/bulletin/vol32/vol_32_p13-p30.pdf" target="_blank" rel="noopener">ライティングタスク（技能独立型 vs. 統合型）が発表語彙とその測定に与える影響：TAALESによる語彙の洗練性分析を元に</a>. <i>STEP Bulletin</i>, 32, 13–30.</p>
+          <div class="pub-flags"><span class="pub-flag"><span data-i18n="ja">筆頭著者</span><span data-i18n="en">Lead author</span></span></div>
+          <div class="keyword-list"><span class="keyword"><span data-i18n="ja">発表語彙</span><span data-i18n="en">Productive vocabulary</span></span><span class="keyword"><span data-i18n="ja">語彙の洗練性</span><span data-i18n="en">Lexical sophistication</span></span><span class="keyword"><span data-i18n="ja">統合型ライティング</span><span data-i18n="en">Integrated writing</span></span><span class="keyword">TAALES</span><span class="keyword"><span data-i18n="ja">タスク効果</span><span data-i18n="en">Task effects</span></span></div>
+          <div class="abstract-block" data-i18n="ja"><p class="abstract-label">概要</p><p>二つの研究でライティングに現れる語彙の洗練性をTAALESで分析した。英検1～3級のモデル文では上位級ほど心理言語学的反応時間が長く、母語での習得年齢が遅い語を使用した。大学生の技能独立型・統合型作文は、語連想強度、音韻類似性、内容語の多義性で分類できた。発表語彙の評価値が課題形式によって変わるため、測定時にタスク効果を統制する必要がある。</p></div>
+          <div class="abstract-block" data-i18n="en"><p class="abstract-label">Summary</p><p>Two analyses used TAALES indices to examine how writing tasks shape measured lexical sophistication. Model essays for EIKEN Grades 1–3 showed that higher-level responses contained words associated with longer psycholinguistic response times and later first-language age of acquisition. In university writing, independent and integrated tasks could be distinguished by word-association strength, phonological similarity, and content-word polysemy. The results demonstrate that productive vocabulary scores reflect not only learner ability but also what a task elicits. Valid assessment and comparison of lexical sophistication therefore require explicit attention to task format and to the particular lexical dimensions represented by each index.</p></div>
+        </article>
+      </div>
+    </details>
+
+    <p class="archive-note"><span data-i18n="ja">書誌情報の基準：researchmap。タイトルまたはDOIから出版社・学会・報告書の本文ページを開けます。</span><span data-i18n="en">Bibliographic baseline: researchmap. Follow each title or DOI to the publisher, society, or official report page.</span> <a href="https://researchmap.jp/Komuro-Ryuya/published_papers" target="_blank" rel="noopener">researchmap ↗</a></p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="link-row">
+    <a href="https://researchmap.jp/Komuro-Ryuya" target="_blank" rel="noopener">researchmap</a>
+    <a href="https://github.com/Ryuya-dot-com" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://orcid.org/0000-0001-9205-0926" target="_blank" rel="noopener">ORCID</a>
+  </div>
+  <p class="copy">© 2026 Ryuya Komuro / 小室竜也</p>
+</footer>
+
+<script>
+  (function () {
+    var body = document.body;
+    var btn = document.getElementById('lang-toggle');
+    function apply(lang) {
+      body.setAttribute('data-active-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+      btn.textContent = lang === 'ja' ? 'EN' : '日本語';
+    }
+    var saved = 'ja';
+    try { saved = localStorage.getItem('site-lang') || 'ja'; } catch (e) {}
+    apply(saved);
+    btn.addEventListener('click', function () {
+      var next = body.getAttribute('data-active-lang') === 'ja' ? 'en' : 'ja';
+      apply(next);
+      try { localStorage.setItem('site-lang', next); } catch (e) {}
+    });
+
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+    var paperYears = Array.prototype.slice.call(document.querySelectorAll('[data-publication-year]'));
+    var emptyFilter = document.getElementById('empty-filter');
+    filterButtons.forEach(function (filterButton) {
+      filterButton.addEventListener('click', function () {
+        var filter = filterButton.getAttribute('data-filter');
+        var totalVisible = 0;
+        filterButtons.forEach(function (item) {
+          item.setAttribute('aria-pressed', item === filterButton ? 'true' : 'false');
+        });
+        paperYears.forEach(function (year) {
+          var visibleInYear = 0;
+          Array.prototype.slice.call(year.querySelectorAll('.pub-card')).forEach(function (paper) {
+            var keywords = (paper.getAttribute('data-keywords') || '').split(/\s+/);
+            var visible = filter === 'all' || keywords.indexOf(filter) !== -1;
+            paper.hidden = !visible;
+            if (visible) visibleInYear += 1;
+          });
+          year.hidden = visibleInYear === 0;
+          if (filter !== 'all' && visibleInYear > 0) year.open = true;
+          totalVisible += visibleInYear;
+        });
+        emptyFilter.classList.toggle('is-visible', totalVisible === 0);
+      });
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('a[href^="#paper-"]')).forEach(function (link) {
+      link.addEventListener('click', function () {
+        var target = document.querySelector(link.getAttribute('href'));
+        var parentYear = target && target.closest('details');
+        if (parentYear) parentYear.open = true;
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

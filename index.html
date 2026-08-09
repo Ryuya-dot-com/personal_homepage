@@ -53,27 +53,34 @@
   }
   a { color: var(--primary); text-decoration: none; border-bottom: 1px solid transparent; }
   a:hover { border-bottom-color: currentColor; }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
   header.site-header {
     position: sticky; top: 0; z-index: 10;
     background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
   }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 780px; margin: 0 auto; gap: 16px; flex-wrap: wrap; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 920px; margin: 0 auto; gap: 16px; }
   .brand { font-size: 1.05rem; font-weight: 600; }
-  nav.main-nav { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; }
+  nav.main-nav { display: flex; align-items: center; gap: 20px; font-size: 0.88rem; white-space: nowrap; }
   nav.main-nav a { color: var(--text-muted); }
   nav.main-nav a:hover { color: var(--primary); }
+  nav.main-nav a[aria-current="page"] { color: var(--text); font-weight: 650; border-bottom-color: var(--accent); }
   #lang-toggle {
     font: inherit; font-size: 0.85rem; cursor: pointer;
     background: var(--tag-bg); color: var(--text); border: 1px solid var(--border);
     border-radius: 999px; padding: 5px 14px;
   }
   #lang-toggle:hover { border-color: var(--primary); color: var(--primary); }
+  @media (max-width: 760px) {
+    .header-inner { position: relative; align-items: flex-start; flex-direction: column; gap: 9px; padding-bottom: 10px; }
+    nav.main-nav { width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 3px; scrollbar-width: thin; }
+    #lang-toggle { position: absolute; top: 9px; right: 24px; }
+  }
 
-  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 74px; }
   section:last-of-type { border-bottom: none; }
+  @media (max-width: 640px) { section { scroll-margin-top: 112px; } }
   .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; font-weight: 600; }
   h2.section-title { font-size: 1.55rem; margin: 0 0 24px; }
 
@@ -101,8 +108,73 @@
   ul.timeline li { padding: 0 0 12px 0; font-size: 0.94rem; color: var(--text-muted); }
   ul.timeline li b { color: var(--text); display: block; font-weight: 500; }
 
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 36px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
   .tag { background: var(--tag-bg); color: var(--text-muted); font-size: 0.82rem; padding: 5px 12px; border-radius: 999px; }
+
+  .research-lead { max-width: 65ch; color: var(--text-muted); margin: -8px 0 26px; }
+  .record-counts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+  .record-count {
+    display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text-muted); font-size: 0.82rem;
+  }
+  .record-count strong { color: var(--text); font-size: 1rem; }
+
+  .featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .featured-grid { grid-template-columns: 1fr; } }
+  .featured-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 17px 18px; color: var(--text);
+  }
+  .featured-card:hover { border-color: var(--primary); }
+  .featured-card .featured-year { color: var(--accent); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; }
+  .featured-card .featured-title { display: block; margin-top: 6px; font-size: 0.91rem; line-height: 1.55; font-weight: 600; }
+  .featured-card .featured-why { display: block; margin-top: 7px; color: var(--text-muted); font-size: 0.8rem; line-height: 1.55; }
+
+  .filter-panel { margin: 38px 0 20px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .filter-label { margin: 0 0 10px; color: var(--text-muted); font-size: 0.82rem; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-btn {
+    font: inherit; font-size: 0.78rem; line-height: 1.2; cursor: pointer;
+    padding: 7px 11px; color: var(--text-muted); background: var(--tag-bg);
+    border: 1px solid transparent; border-radius: 999px;
+  }
+  .filter-btn:hover { color: var(--primary); border-color: var(--primary); }
+  .filter-btn[aria-pressed="true"] { color: var(--surface); background: var(--primary); border-color: var(--primary); }
+
+  .year-group { margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: clip; }
+  .year-group > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    cursor: pointer; padding: 15px 18px; color: var(--text); font-weight: 650; list-style: none;
+  }
+  .year-group > summary::-webkit-details-marker { display: none; }
+  .year-group > summary::after { content: "+"; color: var(--primary); font-size: 1.2rem; font-weight: 400; }
+  .year-group[open] > summary::after { content: "−"; }
+  .year-group[open] > summary { border-bottom: 1px solid var(--border); }
+  .year-count { color: var(--text-muted); font-size: 0.78rem; font-weight: 400; margin-left: auto; }
+  .year-content { padding: 0 18px; }
+  .pub-card { padding: 22px 0; border-bottom: 1px dashed var(--border); scroll-margin-top: 82px; }
+  .pub-card:last-child { border-bottom: none; }
+  .pub-citation { margin: 0; font-size: 0.9rem; line-height: 1.68; }
+  .pub-citation a { font-weight: 650; }
+  .pub-flags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .pub-flag { color: var(--accent); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.02em; }
+  .keyword-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+  .keyword { padding: 4px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--text-muted); font-size: 0.72rem; line-height: 1.35; }
+  .abstract-block { margin-top: 14px; padding: 13px 15px; background: var(--bg); border-left: 3px solid var(--border); border-radius: 0 8px 8px 0; }
+  .abstract-label { margin: 0 0 5px; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .abstract-block p:last-child { margin: 0; color: var(--text-muted); font-size: 0.84rem; line-height: 1.75; }
+  .archive-note { color: var(--text-muted); font-size: 0.8rem; margin: 16px 0 0; }
+  .empty-filter { display: none; color: var(--text-muted); font-size: 0.86rem; padding: 14px 0; }
+  .empty-filter.is-visible { display: block; }
+
+  .presentation-list { list-style: none; padding: 0; margin: 0; }
+  .presentation-list li { padding: 14px 0; border-bottom: 1px dashed var(--border); font-size: 0.86rem; line-height: 1.65; }
+  .presentation-list li:last-child { border-bottom: none; }
+  .presentation-list a { color: var(--text); }
+  .presentation-list a:hover { color: var(--primary); }
+  .presentation-date { display: block; margin-top: 4px; color: var(--text-muted); font-size: 0.76rem; }
+  [hidden] { display: none !important; }
 
   h3.group-title { font-size: 1.05rem; margin: 36px 0 14px; }
   ol.pub-list, ul.plain-list { margin: 0; padding: 0 0 0 1.3em; }
@@ -129,6 +201,53 @@
   .lang-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot, var(--accent)); display: inline-block; }
   .proj-more { margin-top: 24px; font-size: 0.9rem; }
 
+  .home-gateway { padding-top: 38px; }
+  .gateway-intro { max-width: 64ch; color: var(--text-muted); margin: 0 0 24px; }
+  .gateway-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .gateway-card { display: block; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); }
+  .gateway-card:hover { border-color: var(--primary); }
+  .gateway-card .gateway-kicker { display: block; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+  .gateway-card .gateway-title { display: block; margin-top: 5px; font-family: ui-serif, Georgia, "Hiragino Mincho ProN", serif; font-size: 1.08rem; font-weight: 650; }
+  .gateway-card .gateway-desc { display: block; margin-top: 7px; color: var(--text-muted); font-size: 0.82rem; line-height: 1.65; }
+  @media (max-width: 640px) { .gateway-grid { grid-template-columns: 1fr; } }
+
+  .project-section-title { margin: 40px 0 14px; font-size: 1.1rem; }
+  .proj-card.featured { grid-column: span 2; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .proj-card .status { display: inline-block; margin-bottom: 9px; color: var(--accent); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .proj-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .proj-actions a { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid var(--border); border-radius: 7px; color: var(--text); font-size: 0.77rem; }
+  .proj-actions a.primary { color: var(--surface); background: var(--primary); border-color: var(--primary); }
+  .proj-actions a:hover { color: var(--primary); border-color: var(--primary); }
+  .proj-actions a.primary:hover { color: var(--surface); filter: brightness(1.08); }
+  .project-note { margin-top: 12px; color: var(--text-muted); font-size: 0.76rem; }
+
+  body.page-home #research,
+  body.page-home #projects { display: none; }
+  body.page-publications #about,
+  body.page-publications #projects,
+  body.page-publications .cv-block,
+  body.page-publications .talks-block,
+  body.page-publications .home-gateway { display: none; }
+  body.page-talks #about,
+  body.page-talks #projects,
+  body.page-talks .publication-block,
+  body.page-talks .cv-block,
+  body.page-talks .home-gateway { display: none; }
+  body.page-cv #projects,
+  body.page-cv .publication-block,
+  body.page-cv .talks-block,
+  body.page-cv .home-gateway { display: none; }
+  body.page-cv #research > .eyebrow,
+  body.page-cv #research > .section-title { display: none; }
+  body.page-projects #about,
+  body.page-projects #research,
+  body.page-projects .home-gateway { display: none; }
+  body:not(.page-home) .home-gateway { display: none; }
+  body.page-talks #research > .section-title .publications-heading,
+  body.page-talks #research > .eyebrow .publications-heading { display: none; }
+  body:not(.page-talks) .talks-heading { display: none; }
+  @media (max-width: 640px) { .proj-card.featured { grid-column: span 1; } }
+
   footer { padding: 40px 0 60px; }
   footer .link-row a { font-size: 0.85rem; }
   footer .copy { margin-top: 24px; font-size: 0.8rem; color: var(--text-muted); }
@@ -138,7 +257,7 @@
   body[data-active-lang="en"] [data-i18n="en"] { display: revert; }
 </style>
 </head>
-<body>
+<body class="page-home">
 
 
 <header class="site-header">
@@ -146,10 +265,12 @@
     <div class="brand serif">
       <span data-i18n="ja">小室竜也</span><span data-i18n="en">Ryuya Komuro</span>
     </div>
-    <nav class="main-nav">
-      <a href="#about"><span data-i18n="ja">プロフィール</span><span data-i18n="en">About</span></a>
-      <a href="#research"><span data-i18n="ja">研究</span><span data-i18n="en">Research</span></a>
-      <a href="#projects"><span data-i18n="ja">プロジェクト</span><span data-i18n="en">Projects</span></a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="publications.html">Publications</a>
+      <a href="talks.html">Talks</a>
+      <a href="cv.html">CV</a>
+      <a href="projects.html">Projects</a>
       <button id="lang-toggle" type="button" aria-label="switch language">EN</button>
     </nav>
   </div>
@@ -185,7 +306,7 @@
         </ul>
         <ul class="timeline" data-i18n="en">
           <li><b>Mar. 2024</b>Ph.D. in Literature, Degree Programs in Humanities and Social Sciences, University of Tsukuba</li>
-          <li><b>Mar. 2021</b>M.A., Graduate School of Humanities and Social Sciences, University of Tsukuba</li>
+          <li><b>Mar. 2021</b>M.A. in Linguistics, Graduate School of Humanities and Social Sciences, University of Tsukuba</li>
         </ul>
       </div>
       <div>
@@ -202,134 +323,19 @@
     </div>
   </section>
 
-  <section id="research">
-    <p class="eyebrow"><span data-i18n="ja">研究</span><span data-i18n="en">Research</span></p>
-    <h2 class="section-title"><span data-i18n="ja">研究業績</span><span data-i18n="en">Research &amp; Publications</span></h2>
-
-    <div class="tags">
-      <span class="tag">語彙学習 / Vocabulary Acquisition</span>
-      <span class="tag">第二言語習得 / SLA</span>
-      <span class="tag">英語教育 / English Education</span>
-      <span class="tag">言語テスティング / Language Testing</span>
+  <section class="home-gateway" aria-labelledby="gateway-title">
+    <p class="eyebrow"><span data-i18n="ja">サイト案内</span><span data-i18n="en">Explore</span></p>
+    <h2 class="section-title" id="gateway-title"><span data-i18n="ja">研究・活動・公開ツール</span><span data-i18n="en">Research, Activities &amp; Open Tools</span></h2>
+    <p class="gateway-intro" data-i18n="ja">業績、発表、経歴、研究用アプリケーションを独立したページに整理しました。探している情報を選んでください。</p>
+    <p class="gateway-intro" data-i18n="en">Publications, presentations, academic background, and research applications are organized on dedicated pages.</p>
+    <div class="gateway-grid">
+      <a class="gateway-card" href="publications.html"><span class="gateway-kicker">17 papers</span><span class="gateway-title">Publications</span><span class="gateway-desc"><span data-i18n="ja">全論文の書誌情報、日英要約、キーワード、DOI</span><span data-i18n="en">Complete bibliography, bilingual summaries, keywords, and DOIs</span></span></a>
+      <a class="gateway-card" href="talks.html"><span class="gateway-kicker">30 presentations</span><span class="gateway-title">Talks</span><span class="gateway-desc"><span data-i18n="ja">2019–2026年の学会発表を年別に掲載</span><span data-i18n="en">Conference presentations from 2019–2026, grouped by year</span></span></a>
+      <a class="gateway-card" href="cv.html"><span class="gateway-kicker">Academic profile</span><span class="gateway-title">CV</span><span class="gateway-desc"><span data-i18n="ja">学歴、職歴、受賞、競争的資金</span><span data-i18n="en">Education, appointments, awards, and competitive funding</span></span></a>
+      <a class="gateway-card" href="projects.html"><span class="gateway-kicker">Open research tools</span><span class="gateway-title">Projects</span><span class="gateway-desc"><span data-i18n="ja">CRANパッケージと、すぐに試せるGitHub Pages公開アプリ</span><span data-i18n="en">CRAN packages and ready-to-use applications on GitHub Pages</span></span></a>
     </div>
-
-    <h3 class="group-title"><span data-i18n="ja">主な論文</span><span data-i18n="en">Selected Publications</span></h3>
-    <ol class="pub-list">
-      <li>Hijikata, Y., Hoshino, Y., Shimizu, H., Komuro, R., Mizugaki, R., Ogiso, T., Tando, K., Hanawa, C., &amp; Ushiro, Y. (2026). Question-answering processes in reading multiple texts in a second language: Evidence from eye tracking and think-aloud protocols. <i>Language Testing</i>.</li>
-      <li>卯城祐司・小室竜也 (2025). TOEIC® Programの大学・高校における活用について –語彙の洗練性指標および複雑性指標に基づく分析と学習指導要領との関連性から–.（招待）</li>
-      <li>卯城祐司・小室竜也 (2025). 英語4技能テストにおける受験者能力の推定：TOEIC L&amp;R・S&amp;WおよびTOEIC Bridge L&amp;R・S&amp;Wのデータを用いて.（招待）</li>
-      <li>Komuro, R. (2024). Comparing gap-filling and multiple-choice gloss based on the involvement load hypothesis: A Bayesian estimation of homogeneity. <i>Language Education &amp; Technology</i>, 61, 59-80. <span class="pub-note" data-i18n="ja">— 2025年度LET学会賞（学術論文賞）受賞</span><span class="pub-note" data-i18n="en">— Awarded the LET Society Award (Best Paper) 2025</span></li>
-      <li>Ogiso, T., Komuro, R., Nahatame, S., Mizugaki, R., Tando, K., Mikami, Y., &amp; Ushiro, Y. (2023). Effects of image instruction on coherent understanding of the protagonist and spatial information during narrative reading for learners of English as a foreign language. <i>ARELE</i>, 34, 65-80.</li>
-    </ol>
-    <p class="pub-note">
-      <span data-i18n="ja">※ 全論文リストは researchmap をご覧ください。</span>
-      <span data-i18n="en">See researchmap for the complete list of publications.</span>
-      <a href="https://researchmap.jp/Komuro-Ryuya" target="_blank" rel="noopener">researchmap ↗</a>
-    </p>
-
-    <h3 class="group-title"><span data-i18n="ja">受賞・研究奨励</span><span data-i18n="en">Awards</span></h3>
-    <ul class="plain-list awards">
-      <li><span class="year-badge">2025</span>外国語教育メディア学会(LET) 学会賞（論文賞）</li>
-      <li><span class="year-badge">2024</span>日本言語テスト学会(JLTA) 2024年度若手研究者助成事業－大友賢二奨励賞（小室竜也・黒川皐月）</li>
-      <li><span class="year-badge">2022</span>日本英語検定協会 英検研究助成 実践部門 入選（岡田龍平・小室竜也）</li>
-      <li><span class="year-badge">2021</span>次世代研究者挑戦的研究プログラム 研究奨励費等支給対象学生採用</li>
-      <li><span class="year-badge">2021</span>教科書研究センター 大学院生の教科書研究論文助成金</li>
-      <li><span class="year-badge">2019</span>日本英語検定協会 英検研究助成 研究部門 入選</li>
-    </ul>
-
-    <h3 class="group-title"><span data-i18n="ja">競争的資金</span><span data-i18n="en">Grants</span></h3>
-    <ul class="plain-list grants">
-      <li><span class="year-badge">2025–2029</span><span data-i18n="ja">基盤研究(B)「生成AI技術を活用した個別最適な学びを実現する英文読解テストの開発」（卯城祐司・小室竜也・濱田彰・星野由子、研究分担者）</span><span data-i18n="en">Grant-in-Aid for Scientific Research (B), "Developing an English reading test for personalized learning using generative AI" (Ushiro, Komuro, Hamada, Hoshino; Co-Investigator)</span></li>
-      <li><span class="year-badge">2025–2028</span><span data-i18n="ja">特別研究員奨励費(PD)「脳イメージングを用いた言語的性と学習の相互作用の検討」（研究代表者）</span><span data-i18n="en">JSPS Research Fellowship (PD), "The interaction between linguistic gender and learning: A brain imaging approach" (Principal Investigator)</span></li>
-      <li><span class="year-badge">2025–2028</span><span data-i18n="ja">若手研究「分野横断型アプローチによる英語冠詞の文法テストの妥当性検証」（研究代表者）</span><span data-i18n="en">Grant-in-Aid for Early-Career Scientists, "Validating a grammar test for English articles: A cross-disciplinary approach" (Principal Investigator)</span></li>
-      <li><span class="year-badge">2023–2025</span><span data-i18n="ja">特別研究員奨励費(DC2)「日本人英語学習者の発表語彙知識測定」（研究代表者）</span><span data-i18n="en">JSPS Research Fellowship (DC2), "Measuring productive vocabulary knowledge of Japanese EFL learners" (Principal Investigator)</span></li>
-    </ul>
-
-    <details class="more">
-      <summary><span data-i18n="ja">学会発表を見る（約20件）</span><span data-i18n="en">Show conference presentations (~20)</span></summary>
-      <ul class="plain-list">
-        <li>Uchihara, T., Pellicer-Sánchez, A., Komuro, R., Chang, L. L.-C., Doi, A., Cui, H., Jeong, H., Revesz, A., Saito, K., &amp; Sugiura, M. The effects of multimodal input on L2 vocabulary learning: Exploring its neurocognitive mechanisms. EuroSLA35, 2026.</li>
-        <li>Komuro, R., Hamada, A., Hoshino, Y., &amp; Ushiro, Y. Automated scoring of open-ended responses in computer-adaptive English reading tests: Comparing generative AI accuracy. 10th Annual Conference for the Association for Reading and Writing in Asia, 2026.</li>
-        <li>Oikawa, G., Sekiguchi, S., &amp; Komuro, R. The effects of written languaging on lexical development in L2 writing through AI-generated feedback. Technology-Enhanced Language Learning International Conference, 2025.</li>
-        <li>小室竜也・及川凱亜. 日本人EFL学習者のための語彙サイズテストVST-NJ8の妥当性検証：「わからない」選択肢の追加と回答時間の関係性. 日本言語テスト学会(JLTA) 第28回全国研究大会, 2025.</li>
-        <li>Komuro, R., Uchihara, T., Jeong, H., Kurokawa, S., &amp; Sugiura, M. Secondary meaning learning of homographs: How words with multiple meanings are acquired. Vocab@Maryland, 2025.</li>
-        <li>Suzuki, K., &amp; Komuro, R. Who benefits from semantic elaboration using the word part strategy for English vocabulary learning? American Association for Applied Linguistics, 2025.</li>
-        <li>小室竜也・黒川皐月. Yes No語彙テストにおける採点方法の検討：ベイズモデル選択とテスト情報関数に基づいて. 日本言語テスト学会(JLTA) 第27回全国研究大会, 2024.</li>
-        <li>卯城祐司・小室竜也・下山聡子. TOEIC® Programの大学・高校における活用について–「学習内容との関係性」と「就業経験有無の影響」に関する調査分析結果に示唆されることとは–. 大学英語教育学会(JACET)第63回国際大会, 2024.</li>
-        <li>小室竜也・前田啓貴・久保佑輔. 読解中の未知語推測能力の測定：Guessing from Context Testの妥当性検証. 日本言語テスト学会(JLTA) 第26回全国研究大会, 2023.</li>
-        <li>Hijikata, Y., Komuro, R., Hanawa, C., Ta, N., Mizugaki, R., Tando, K., Ogiso, T., &amp; Ushiro, Y. Influence of Question Types on Multiple-Document Reading Processes in a Second Language: An Eye-Tracking Study. AMLaP 2023, 2023.</li>
-        <li>卯城祐司・小室竜也. 令和4年度の新課程英語教科書コーパス及び共通テストコーパスに基づくTOEIC® L&amp;R、TOEIC Bridge® L&amp;Rの語彙の特徴2（特徴語の検討）. 大学英語教育学会(JACET)第62回国際大会, 2023.</li>
-        <li>土方裕子・星野由子・清水遥・小木曽智子・小室竜也・卯城祐司. 日本人英語学習者による複数文章読解問題の解答プロセス 発話プロトコルに基づく検証. 全国英語教育学会第48回香川研究大会, 2023.</li>
-        <li>小室竜也. 付随的語彙学習における遭遇頻度・読解不安・語彙熟達度の関係：読解中の辞書使用を通して. 全国英語教育学会第48回香川研究大会, 2023.</li>
-        <li>卯城祐司・小室竜也. 令和4年度の新課程英語教科書コーパス及び共通テストコーパスに基づくTOEIC® L&amp;R、TOEIC Bridge® L&amp;Rの語彙の特徴1（カバー率の検討）. 全国英語教育学会第48回香川研究大会, 2023.</li>
-        <li>小室竜也. 関与負荷仮説に基づく空所補充および多肢選択式問題の比較：ベイズ推定による同質性の検討. 外国語教育メディア学会(LET)第62回全国研究大会, 2023.</li>
-        <li>Ushiro, Y., &amp; Komuro, R. The effects of reading instruction on recall rate: A focus on second language learners. The 33rd Annual Meeting of the Society for Text &amp; Discourse, 2023.</li>
-        <li>小木曽智子・小室竜也・名畑目真吾・水書亮・工藤大奈・丹藤慧也・三上洋介・小野由香子・卯城祐司. 読解教示と学習者の熟達度が物語文の空間・登場人物の一貫した理解に与える影響―思考発話プロトコルの分析から―. 全国英語教育学会第47回北海道研究大会, 2022.</li>
-        <li>小室竜也. 令和4年度検定教科書の語彙学習タスクの傾向調査—中学校と高校1年生の教科書を対象に—. 全国英語教育学会第47回北海道研究大会, 2022.</li>
-        <li>Komuro, R., Mori, Y., Hosoda, M., Mizugaki, R., Tendo, K., Mikami, Y., &amp; Ushiro, Y. The effects of reading instruction on temporal coherence maintenance: Focusing on second language learners. The 32nd Annual Meeting of the Society for Text &amp; Discourse, 2022.</li>
-        <li>小室竜也. 日本人高校生および高専生の語彙学習方略使用と語彙サイズの関係―ランダムフォレストを用いた検討―. 外国語教育メディア学会(LET)関東支部第147回研究大会, 2022.</li>
-      </ul>
-      <p class="pub-note">
-        <span data-i18n="ja">researchmap上には全30件程度の口頭発表が掲載されています。全件は researchmap をご覧ください。</span>
-        <span data-i18n="en">researchmap lists around 30 presentations in total — see researchmap for the complete list.</span>
-      </p>
-    </details>
   </section>
 
-  <section id="projects">
-    <p class="eyebrow"><span data-i18n="ja">プロジェクト</span><span data-i18n="en">Projects</span></p>
-    <h2 class="section-title"><span data-i18n="ja">GitHubプロジェクト</span><span data-i18n="en">GitHub Projects</span></h2>
-    <p class="proj-intro" data-i18n="ja">
-      研究のための統計解析ツールや、Web上で動作する心理言語学実験タスクをR・Python・Julia・JavaScriptで開発しています。以下はその一部です。
-    </p>
-    <p class="proj-intro" data-i18n="en">
-      I build statistical-analysis tools and browser-based psycholinguistic experiment tasks in R, Python, Julia, and JavaScript. A selection is shown below.
-    </p>
-
-    <div class="proj-grid">
-      <div class="proj-card">
-        <div class="name"><a href="https://github.com/Ryuya-dot-com/BayesianMGMFRM.jl" target="_blank" rel="noopener">BayesianMGMFRM.jl</a></div>
-        <div class="desc">Bayesian many-facet Rasch and multidimensional GMFRM workflows.</div>
-        <span class="lang-dot" style="--dot:#9558b2">Julia</span>
-      </div>
-      <div class="proj-card">
-        <div class="name"><a href="https://github.com/Ryuya-dot-com/mfrmr" target="_blank" rel="noopener">mfrmr</a></div>
-        <div class="desc" data-i18n="ja">Many-Facet Rasch Measurement のためのRパッケージ。</div>
-        <div class="desc" data-i18n="en">An R package for Many-Facet Rasch Measurement.</div>
-        <span class="lang-dot" style="--dot:#2166f0">R</span>
-      </div>
-      <div class="proj-card">
-        <div class="name"><a href="https://github.com/Ryuya-dot-com/MFRM_Python_Application" target="_blank" rel="noopener">MFRM_Python_Application</a></div>
-        <div class="desc" data-i18n="ja">Many-Facet Rasch Measurement のPythonアプリケーション。</div>
-        <div class="desc" data-i18n="en">A Python application for Many-Facet Rasch Measurement.</div>
-        <span class="lang-dot" style="--dot:#3572A5">Python</span>
-      </div>
-      <div class="proj-card">
-        <div class="name"><a href="https://github.com/Ryuya-dot-com/LexicalDiversity" target="_blank" rel="noopener">LexicalDiversity</a></div>
-        <div class="desc" data-i18n="ja">語彙多様性指標を計算するツール。</div>
-        <div class="desc" data-i18n="en">A tool for computing lexical diversity indices.</div>
-        <span class="lang-dot" style="--dot:#3572A5">Python</span>
-      </div>
-      <div class="proj-card">
-        <div class="name"><a href="https://github.com/Ryuya-dot-com/LJT_CAT" target="_blank" rel="noopener">LJT_CAT</a></div>
-        <div class="desc" data-i18n="ja">Listeningで使える語彙知識のコンピュータ適応型テスト実施。</div>
-        <div class="desc" data-i18n="en">A computer-adaptive test of vocabulary knowledge for use in listening.</div>
-        <span class="lang-dot" style="--dot:#e34c26">HTML/JS</span>
-      </div>
-      <div class="proj-card">
-        <div class="name"><a href="https://github.com/Ryuya-dot-com/Lex30" target="_blank" rel="noopener">Lex30</a></div>
-        <div class="desc" data-i18n="ja">語彙的豊かさの指標 Lex30 の測定タスク。</div>
-        <div class="desc" data-i18n="en">A measurement task for the Lex30 lexical richness index.</div>
-        <span class="lang-dot" style="--dot:#f1e05a">JavaScript</span>
-      </div>
-    </div>
-    <p class="proj-more">
-      <a href="https://github.com/Ryuya-dot-com?tab=repositories" target="_blank" rel="noopener">
-        <span data-i18n="ja">GitHubで公開リポジトリをすべて見る →</span>
-        <span data-i18n="en">View all public repositories on GitHub →</span>
-      </a>
-    </p>
-  </section>
 </main>
 
 <footer class="wrap">
@@ -357,6 +363,40 @@
       var next = body.getAttribute('data-active-lang') === 'ja' ? 'en' : 'ja';
       apply(next);
       try { localStorage.setItem('site-lang', next); } catch (e) {}
+    });
+
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+    var paperYears = Array.prototype.slice.call(document.querySelectorAll('[data-publication-year]'));
+    var emptyFilter = document.getElementById('empty-filter');
+    filterButtons.forEach(function (filterButton) {
+      filterButton.addEventListener('click', function () {
+        var filter = filterButton.getAttribute('data-filter');
+        var totalVisible = 0;
+        filterButtons.forEach(function (item) {
+          item.setAttribute('aria-pressed', item === filterButton ? 'true' : 'false');
+        });
+        paperYears.forEach(function (year) {
+          var visibleInYear = 0;
+          Array.prototype.slice.call(year.querySelectorAll('.pub-card')).forEach(function (paper) {
+            var keywords = (paper.getAttribute('data-keywords') || '').split(/\s+/);
+            var visible = filter === 'all' || keywords.indexOf(filter) !== -1;
+            paper.hidden = !visible;
+            if (visible) visibleInYear += 1;
+          });
+          year.hidden = visibleInYear === 0;
+          if (filter !== 'all' && visibleInYear > 0) year.open = true;
+          totalVisible += visibleInYear;
+        });
+        emptyFilter.classList.toggle('is-visible', totalVisible === 0);
+      });
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('a[href^="#paper-"]')).forEach(function (link) {
+      link.addEventListener('click', function () {
+        var target = document.querySelector(link.getAttribute('href'));
+        var parentYear = target && target.closest('details');
+        if (parentYear) parentYear.open = true;
+      });
     });
   })();
 </script>
