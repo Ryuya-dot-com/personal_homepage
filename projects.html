@@ -220,8 +220,10 @@
   .proj-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .proj-actions a { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid var(--border); border-radius: 7px; color: var(--text); font-size: 0.77rem; }
   .proj-actions a.primary { color: var(--surface); background: var(--primary); border-color: var(--primary); }
+  .proj-actions a.option { color: var(--primary); background: color-mix(in srgb, var(--primary) 6%, var(--surface)); border-color: color-mix(in srgb, var(--primary) 28%, var(--border)); }
   .proj-actions a:hover { color: var(--primary); border-color: var(--primary); }
   .proj-actions a.primary:hover { color: var(--surface); filter: brightness(1.08); }
+  .proj-actions a.option:hover { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--surface)); border-color: var(--primary); }
   .project-note { margin-top: 12px; color: var(--text-muted); font-size: 0.76rem; }
   .project-source-links { margin: 11px 0 0; color: var(--text-muted); font-size: 0.75rem; line-height: 1.65; }
   .project-source-links a { color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
@@ -294,12 +296,12 @@
   <section id="projects">
     <p class="eyebrow"><span data-i18n="ja">プロジェクト</span><span data-i18n="en">Projects</span></p>
     <h2 class="section-title"><span data-i18n="ja">公開アプリケーション・ソフトウェア</span><span data-i18n="en">Open Applications &amp; Software</span></h2>
-    <p class="proj-intro" data-i18n="ja">心理測定、言語テスト、認知課題、心理言語学実験のためのオープンなソフトウェアとWebアプリを公開しています。実際に使用できるGitHub Pages公開版とソースコードを用途別に整理しました。</p>
-    <p class="proj-intro" data-i18n="en">I publish open software and web applications for psychometrics, language assessment, cognitive testing, and psycholinguistic experiments. Live GitHub Pages applications and source repositories are organized below by use.</p>
+    <p class="proj-intro" data-i18n="ja">心理測定、言語テスト、認知課題、心理言語学実験のためのオープンなソフトウェアとWebアプリを公開しています。GitHub PagesやStreamlitで利用できるアプリとソースコードを用途別に整理しました。</p>
+    <p class="proj-intro" data-i18n="en">I publish open software and web applications for psychometrics, language assessment, cognitive testing, and psycholinguistic experiments. Applications available through GitHub Pages and Streamlit are organized below with their source repositories.</p>
     <div class="hosting-note">
-      <strong>GitHub Pages</strong>
-      <span data-i18n="ja">青いボタンから、インストール不要でアプリやテストをブラウザ上ですぐに利用できます。「GitHub」リンクではソースコードと技術情報を確認できます。</span>
-      <span data-i18n="en">Use the blue buttons to run applications and tests directly in your browser without installation. The GitHub links provide source code and technical information.</span>
+      <strong>Web Apps</strong>
+      <span data-i18n="ja">青いボタンから、GitHub PagesまたはStreamlit上のアプリやテストをブラウザで利用できます。「GitHub」リンクではソースコードと技術情報を確認できます。</span>
+      <span data-i18n="en">Use the blue buttons to open applications and tests hosted on GitHub Pages or Streamlit. The GitHub links provide source code and technical information.</span>
     </div>
 
     <h3 class="project-section-title"><span data-i18n="ja">測定・統計解析</span><span data-i18n="en">Measurement &amp; Statistical Analysis</span></h3>
@@ -318,7 +320,7 @@
         <div class="desc" data-i18n="ja">ブラウザ上で多相ラッシュ測定のデータ確認、推定、適合度診断、可視化、報告書出力を行うスタンドアロンPythonアプリ。</div>
         <div class="desc" data-i18n="en">A standalone Python application for browser-based many-facet data review, estimation, fit diagnostics, visualization, and publication-oriented export.</div>
         <span class="lang-dot" style="--dot:#3572A5">Python</span>
-        <div class="proj-actions"><a class="primary" href="https://mfrmpythonapplication.streamlit.app" target="_blank" rel="noopener"><span data-i18n="ja">Streamlitを開く ↗</span><span data-i18n="en">Open Streamlit ↗</span></a><a href="https://github.com/Ryuya-dot-com/MFRM_Python_Application" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <div class="proj-actions"><a class="primary" href="https://mfrmpythonapplication-xodghmcghngx8cz5zmhfeg.streamlit.app" target="_blank" rel="noopener"><span data-i18n="ja">Streamlitを開く ↗</span><span data-i18n="en">Open Streamlit ↗</span></a><a href="https://github.com/Ryuya-dot-com/MFRM_Python_Application" target="_blank" rel="noopener">GitHub ↗</a></div>
         <p class="project-note"><span data-i18n="ja">機密性のある評価データは、READMEの案内に従ってローカル実行してください。</span><span data-i18n="en">For confidential rating data, follow the README and run the application locally.</span></p>
       </div>
       <div class="proj-card">
@@ -328,10 +330,11 @@
         <div class="proj-actions"><a href="https://github.com/Ryuya-dot-com/BayesianMGMFRM.jl" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
       <div class="proj-card">
+        <span class="status">Streamlit · Python</span>
         <div class="name">LexicalDiversity</div>
         <div class="desc" data-i18n="ja">英文の語彙多様性と頻度プロファイルを再現可能な形で分析するPythonツール。</div><div class="desc" data-i18n="en">Reproducible lexical-diversity and frequency-profile analysis for English texts.</div>
         <span class="lang-dot" style="--dot:#3572A5">Python</span>
-        <div class="proj-actions"><a href="https://github.com/Ryuya-dot-com/LexicalDiversity" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <div class="proj-actions"><a class="primary" href="https://lexicaldiversity-khej94tbt2pbkajpwzyknj.streamlit.app" target="_blank" rel="noopener"><span data-i18n="ja">Streamlitを開く ↗</span><span data-i18n="en">Open Streamlit ↗</span></a><a href="https://github.com/Ryuya-dot-com/LexicalDiversity" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </div>
 
@@ -351,7 +354,7 @@
       <div class="proj-card">
         <span class="status">GitHub Pages · CAT</span><div class="name">VST-NJ8 CAT</div>
         <div class="desc" data-i18n="ja">日本人英語学習者向け語彙サイズテストの筆記版・音声版コンピュータ適応型テスト。</div><div class="desc" data-i18n="en">Written and audio computerized-adaptive versions of the VST-NJ8 vocabulary size test.</div>
-        <div class="proj-actions"><a class="primary" href="https://ryuya-dot-com.github.io/VST-NJ8_CAT_Written/" target="_blank" rel="noopener"><span data-i18n="ja">GitHub Pages・筆記版 ↗</span><span data-i18n="en">GitHub Pages · Written ↗</span></a><a href="https://ryuya-dot-com.github.io/VST-NJ8_CAT_Audio/" target="_blank" rel="noopener"><span data-i18n="ja">GitHub Pages・音声版 ↗</span><span data-i18n="en">GitHub Pages · Audio ↗</span></a></div>
+        <div class="proj-actions"><a class="option" href="https://ryuya-dot-com.github.io/VST-NJ8_CAT_Written/" target="_blank" rel="noopener"><span data-i18n="ja">GitHub Pages・筆記版 ↗</span><span data-i18n="en">GitHub Pages · Written ↗</span></a><a class="option" href="https://ryuya-dot-com.github.io/VST-NJ8_CAT_Audio/" target="_blank" rel="noopener"><span data-i18n="ja">GitHub Pages・音声版 ↗</span><span data-i18n="en">GitHub Pages · Audio ↗</span></a></div>
       </div>
       <div class="proj-card">
         <span class="status">GitHub Pages · Live CAT</span><div class="name">UVLT CAT A/B</div>
@@ -411,19 +414,19 @@
       <div class="proj-card featured">
         <span class="status">GitHub Pages · Language aptitude</span><div class="name">LLAMA Series</div>
         <div class="desc" data-i18n="ja">言語適性研究のためのブラウザ実装群。LLAMA B、D、E、Fを個別に実施でき、ランダム化、日英UI、CSV／Excel出力など研究実施向けの機能を備えています。</div><div class="desc" data-i18n="en">Browser-based implementations for language-aptitude research. LLAMA B, D, E, and F can be administered separately with research-oriented features such as randomization, bilingual interfaces, and CSV or Excel export.</div>
-        <div class="proj-actions"><a class="primary" href="https://ryuya-dot-com.github.io/LLAMA_B/" target="_blank" rel="noopener">LLAMA B ↗</a><a href="https://ryuya-dot-com.github.io/LLAMA_D/" target="_blank" rel="noopener">LLAMA D ↗</a><a href="https://ryuya-dot-com.github.io/LLAMA_E/" target="_blank" rel="noopener">LLAMA E ↗</a><a href="https://ryuya-dot-com.github.io/LLAMA_F/" target="_blank" rel="noopener">LLAMA F ↗</a></div>
+        <div class="proj-actions"><a class="option" href="https://ryuya-dot-com.github.io/LLAMA_B/" target="_blank" rel="noopener">LLAMA B ↗</a><a class="option" href="https://ryuya-dot-com.github.io/LLAMA_D/" target="_blank" rel="noopener">LLAMA D ↗</a><a class="option" href="https://ryuya-dot-com.github.io/LLAMA_E/" target="_blank" rel="noopener">LLAMA E ↗</a><a class="option" href="https://ryuya-dot-com.github.io/LLAMA_F/" target="_blank" rel="noopener">LLAMA F ↗</a></div>
         <p class="project-source-links">GitHub: <a href="https://github.com/Ryuya-dot-com/LLAMA_B" target="_blank" rel="noopener">B</a> · <a href="https://github.com/Ryuya-dot-com/LLAMA_D" target="_blank" rel="noopener">D</a> · <a href="https://github.com/Ryuya-dot-com/LLAMA_E" target="_blank" rel="noopener">E</a> · <a href="https://github.com/Ryuya-dot-com/LLAMA_F" target="_blank" rel="noopener">F</a></p>
         <p class="project-note"><span data-i18n="ja">各実装の原版との関係、刺激、利用条件はリポジトリのREADMEをご確認ください。</span><span data-i18n="en">See each repository README for its relationship to the original test, stimuli, and conditions of use.</span></p>
       </div>
       <div class="proj-card featured">
         <span class="status">GitHub Pages · Auditory thresholds</span><div class="name"><span data-i18n="ja">音韻・聴覚弁別課題</span><span data-i18n="en">Auditory Discrimination Battery</span></div>
         <div class="desc" data-i18n="ja">ピッチ、フォルマント、持続時間、立ち上がり時間の4弁別課題を連続実施する研究用バッテリー。参加者IDに基づく順序の決定的ランダム化と試行単位CSV出力に対応します。</div><div class="desc" data-i18n="en">A research battery administering pitch, formant, duration, and rise-time discrimination tasks, with deterministic order randomization by participant ID and trial-level CSV export.</div>
-        <div class="proj-actions"><a class="primary" href="https://ryuya-dot-com.github.io/Audio_Discrimination/" target="_blank" rel="noopener"><span data-i18n="ja">日本語版を開く ↗</span><span data-i18n="en">Open Japanese version ↗</span></a><a href="https://ryuya-dot-com.github.io/Audio_Discrimination_English/" target="_blank" rel="noopener"><span data-i18n="ja">英語版を開く ↗</span><span data-i18n="en">Open English version ↗</span></a><a href="https://github.com/Ryuya-dot-com/Audio_Discrimination" target="_blank" rel="noopener">GitHub ↗</a></div>
+        <div class="proj-actions"><a class="option" href="https://ryuya-dot-com.github.io/Audio_Discrimination/" target="_blank" rel="noopener"><span data-i18n="ja">日本語版を開く ↗</span><span data-i18n="en">Open Japanese version ↗</span></a><a class="option" href="https://ryuya-dot-com.github.io/Audio_Discrimination_English/" target="_blank" rel="noopener"><span data-i18n="ja">英語版を開く ↗</span><span data-i18n="en">Open English version ↗</span></a><a href="https://github.com/Ryuya-dot-com/Audio_Discrimination" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
       <div class="proj-card featured">
         <span class="status">GitHub Pages · Cognitive tasks</span><div class="name"><span data-i18n="ja">ワーキングメモリ課題</span><span data-i18n="en">Working-Memory Tasks</span></div>
         <div class="desc" data-i18n="ja">言語性・視空間性・複合スパンを測定する独立実施用Web課題。Digit Span、Corsi Block、Reading Span、Operation Spanをブラウザから利用できます。</div><div class="desc" data-i18n="en">Standalone browser tasks for verbal, visuospatial, and complex-span assessment: Digit Span, Corsi Block, Reading Span, and Operation Span.</div>
-        <div class="proj-actions"><a class="primary" href="https://ryuya-dot-com.github.io/DigitSpan/" target="_blank" rel="noopener">Digit Span ↗</a><a href="https://ryuya-dot-com.github.io/Corsi/" target="_blank" rel="noopener">Corsi ↗</a><a href="https://ryuya-dot-com.github.io/ReadingSpan/" target="_blank" rel="noopener">Reading Span ↗</a><a href="https://ryuya-dot-com.github.io/OSPAN_TASK/" target="_blank" rel="noopener">OSPAN ↗</a></div>
+        <div class="proj-actions"><a class="option" href="https://ryuya-dot-com.github.io/DigitSpan/" target="_blank" rel="noopener">Digit Span ↗</a><a class="option" href="https://ryuya-dot-com.github.io/Corsi/" target="_blank" rel="noopener">Corsi ↗</a><a class="option" href="https://ryuya-dot-com.github.io/ReadingSpan/" target="_blank" rel="noopener">Reading Span ↗</a><a class="option" href="https://ryuya-dot-com.github.io/OSPAN_TASK/" target="_blank" rel="noopener">OSPAN ↗</a></div>
         <p class="project-source-links">GitHub: <a href="https://github.com/Ryuya-dot-com/DigitSpan" target="_blank" rel="noopener">Digit Span</a> · <a href="https://github.com/Ryuya-dot-com/Corsi" target="_blank" rel="noopener">Corsi</a> · <a href="https://github.com/Ryuya-dot-com/ReadingSpan" target="_blank" rel="noopener">Reading Span</a> · <a href="https://github.com/Ryuya-dot-com/OSPAN_TASK" target="_blank" rel="noopener">OSPAN</a></p>
       </div>
     </div>
