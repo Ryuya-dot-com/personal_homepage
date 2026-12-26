@@ -38,38 +38,47 @@
     </div>
   </header>
   <div class="wrap content" id="projects">
-    <p class="hosting-note"><span data-i18n="ja">アプリやテストはGitHub PagesまたはStreamlitで利用できます。各ツールの「GitHub」からソースコードと技術情報を確認できます。</span><span data-i18n="en">Run the apps and tests on GitHub Pages or Streamlit. Each GitHub link opens the source code and technical information for that tool.</span></p>
-    <h2><span data-i18n="ja">測定・統計解析</span><span data-i18n="en">Measurement &amp; Statistical Analysis</span></h2>
+    <p class="hosting-note"><span data-i18n="ja">ブラウザで試せるアプリやテストと、手元の環境にインストールして使うソフトウェアを用途別に紹介します。「GitHub」から使い方とソースコードを確認できます。</span><span data-i18n="en">Browse tools by purpose, from tests and apps you can try in a browser to software you install locally. Each GitHub link opens the instructions and source code.</span></p>
+    <h2><span data-i18n="ja">研究設計・標本サイズ</span><span data-i18n="en">Study Design &amp; Sample Size</span></h2>
     <div class="proj-grid grid">
       <div class="proj-card featured">
-        <span class="status" lang="en">R · CRAN</span>
-        <h3 id="mfrmr">mfrmr</h3>
-        <div class="desc" data-i18n="ja">任意のファセット数に対応する多相順序反応測定モデルの推定・診断・報告を統合したRパッケージ。RSM、PCM、有界GPCM、MML、JMLを扱います。</div>
-        <div class="desc" data-i18n="en">An R package integrating estimation, diagnostics, and reporting for many-facet ordered-response models, including RSM, PCM, bounded GPCM, MML, and JML workflows.</div>
+        <span class="status"><span data-i18n="ja">R · 採点計画</span><span data-i18n="en">R · Rating design</span></span>
+        <h3 id="mfrmplanr">mfrmplanr</h3>
+        <div class="desc" data-i18n="ja">作文やスピーキングの採点前に、どの評価者がどの受験者を担当するかを計画できます。採点数の上限を設定し、割り当て方によって受験者の得点や評価者の厳しさの推定精度がどう変わるかを比較します。</div>
+        <div class="desc" data-i18n="en">Plan who rates each writing or speaking performance before scoring begins. Set a workload limit and compare how different assignments affect the precision of examinee scores and rater severity estimates.</div>
+        <p class="project-note"><span data-i18n="ja">ブラウザ版はRをインストールせずに使えます。</span><span data-i18n="en">The web planner runs without an R installation.</span></p>
         <div class="proj-actions">
-          <a aria-describedby="mfrmr" class="primary" href="https://CRAN.R-project.org/package=mfrmr" target="_blank" rel="noopener"><span data-i18n="ja">CRANで入手</span><span data-i18n="en">Get on CRAN</span></a>
-          <a aria-describedby="mfrmr" href="https://ryuya-dot-com.github.io/mfrmr/" target="_blank" rel="noopener"><span data-i18n="ja">ドキュメント</span><span data-i18n="en">Documentation</span></a>
-          <a aria-describedby="mfrmr" href="https://github.com/Ryuya-dot-com/mfrmr" target="_blank" rel="noopener">GitHub</a>
+          <a aria-describedby="mfrmplanr" class="primary" href="https://ryuya-dot-com.github.io/mfrmplanr/app/" target="_blank" rel="noopener"><span data-i18n="ja">採点計画を試す</span><span data-i18n="en">Open web planner</span></a>
+          <a aria-describedby="mfrmplanr" href="https://ryuya-dot-com.github.io/mfrmplanr/" target="_blank" rel="noopener"><span data-i18n="ja">ドキュメント</span><span data-i18n="en">Documentation</span></a>
+          <a aria-describedby="mfrmplanr" href="https://github.com/Ryuya-dot-com/mfrmplanr/releases/latest" target="_blank" rel="noopener"><span data-i18n="ja">Rパッケージ</span><span data-i18n="en">R package</span></a>
+          <a aria-describedby="mfrmplanr" href="https://github.com/Ryuya-dot-com/mfrmplanr" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
       <div class="proj-card featured">
-        <span class="status" lang="en">Python · Beta · Streamlit</span>
-        <h3 id="mfrm-python">MFRM Python Application</h3>
-        <div class="desc" data-i18n="ja">ブラウザ上で多相ラッシュ測定のデータ確認、推定、適合度診断、可視化、報告書出力を行うスタンドアロンPythonアプリ。</div>
-        <div class="desc" data-i18n="en">A standalone Python application for browser-based many-facet data review, estimation, fit diagnostics, visualization, and publication-oriented export.</div>
-        <p class="project-note"><span data-i18n="ja">機密性のある評価データは、READMEの案内に従ってローカル実行してください。</span><span data-i18n="en">For confidential rating data, follow the README and run the application locally.</span></p>
+        <span class="status"><span data-i18n="ja">R · 標本サイズ設計</span><span data-i18n="en">R · Sample size planning</span></span>
+        <h3 id="glmmplanr">glmmplanr</h3>
+        <div class="desc" data-i18n="ja">正誤などの二値データを扱う研究で、参加者数と項目数の組み合わせを比較できます。参加者と項目が交差する一般化線形混合モデルやラッシュモデルを使い、検出力や推定精度を検討します。</div>
+        <div class="desc" data-i18n="en">Compare combinations of participant and item counts for studies with binary outcomes such as correct and incorrect responses. Explore power and precision using crossed generalized linear mixed models or Rasch models.</div>
+        <p class="project-note"><span data-i18n="ja">ソースからのインストールにはC++コンパイラが必要です。</span><span data-i18n="en">Installation from source requires a C++ compiler.</span></p>
         <div class="proj-actions">
-          <a aria-describedby="mfrm-python" class="primary" href="https://mfrmpythonapplication-xodghmcghngx8cz5zmhfeg.streamlit.app" target="_blank" rel="noopener"><span data-i18n="ja">Streamlitを開く</span><span data-i18n="en">Open Streamlit</span></a>
-          <a aria-describedby="mfrm-python" href="https://github.com/Ryuya-dot-com/MFRM_Python_Application" target="_blank" rel="noopener">GitHub</a>
+          <a aria-describedby="glmmplanr" class="primary" href="https://ryuya-dot-com.github.io/glmmplanr/" target="_blank" rel="noopener"><span data-i18n="ja">ドキュメント</span><span data-i18n="en">Documentation</span></a>
+          <a aria-describedby="glmmplanr" href="https://github.com/Ryuya-dot-com/glmmplanr/releases/latest" target="_blank" rel="noopener"><span data-i18n="ja">Rパッケージ</span><span data-i18n="en">R package</span></a>
+          <a aria-describedby="glmmplanr" href="https://github.com/Ryuya-dot-com/glmmplanr" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <div class="proj-card">
-        <span class="status" lang="en">Julia</span>
-        <h3 id="bayesian-mgmfrm">BayesianMGMFRM.jl</h3>
-        <div class="desc" data-i18n="ja">ベイズ多相ラッシュモデルと多次元GMFRMの設計・推定・診断・再現ワークフロー。</div>
-        <div class="desc" data-i18n="en">Bayesian many-facet Rasch and multidimensional GMFRM design, fitting, diagnostic, and reproducibility workflows.</div>
+    </div>
+
+    <h2><span data-i18n="ja">語彙分析</span><span data-i18n="en">Lexical Analysis</span></h2>
+    <div class="proj-grid grid">
+      <div class="proj-card featured">
+        <span class="status"><span data-i18n="ja">R · 語彙多様性・頻度分析</span><span data-i18n="en">R · Lexical diversity and frequency</span></span>
+        <h3 id="ldfreq">ldfreq</h3>
+        <div class="desc" data-i18n="ja">文章の語彙多様性や頻度帯別の語彙構成を測定し、コーパス間で比較できます。集計対象の語、前処理の設定、参照語彙表のカバー率を結果とともに確認できます。</div>
+        <div class="desc" data-i18n="en">Measure lexical diversity and vocabulary use across frequency bands, then compare corpora. Trace results back to the words counted, preprocessing settings and coverage of the reference word list.</div>
         <div class="proj-actions">
-          <a aria-describedby="bayesian-mgmfrm" href="https://github.com/Ryuya-dot-com/BayesianMGMFRM.jl" target="_blank" rel="noopener">GitHub</a>
+          <a aria-describedby="ldfreq" class="primary" href="https://ryuya-dot-com.github.io/ldfreq/" target="_blank" rel="noopener"><span data-i18n="ja">ドキュメント</span><span data-i18n="en">Documentation</span></a>
+          <a aria-describedby="ldfreq" href="https://github.com/Ryuya-dot-com/ldfreq/releases/tag/v1.0.0" target="_blank" rel="noopener"><span data-i18n="ja">安定版を入手</span><span data-i18n="en">Stable release</span></a>
+          <a aria-describedby="ldfreq" href="https://github.com/Ryuya-dot-com/ldfreq" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
       <div class="proj-card">
@@ -84,18 +93,101 @@
       </div>
     </div>
 
+    <h2><span data-i18n="ja">測定・統計解析</span><span data-i18n="en">Measurement &amp; Statistical Analysis</span></h2>
+    <div class="proj-grid grid">
+      <div class="proj-card featured wide">
+        <span class="status" lang="en">R · CRAN</span>
+        <h3 id="mfrmr">mfrmr</h3>
+        <div class="desc" data-i18n="ja">任意のファセット数に対応する多相順序反応測定モデルの推定・診断・報告を統合したRパッケージ。RSM、PCM、有界GPCM、MML、JMLを扱います。</div>
+        <div class="desc" data-i18n="en">An R package integrating estimation, diagnostics, and reporting for many-facet ordered-response models, including RSM, PCM, bounded GPCM, MML, and JML workflows.</div>
+        <div class="proj-actions">
+          <a aria-describedby="mfrmr" class="primary" href="https://CRAN.R-project.org/package=mfrmr" target="_blank" rel="noopener"><span data-i18n="ja">CRANで入手</span><span data-i18n="en">Get on CRAN</span></a>
+          <a aria-describedby="mfrmr" href="https://ryuya-dot-com.github.io/mfrmr/" target="_blank" rel="noopener"><span data-i18n="ja">ドキュメント</span><span data-i18n="en">Documentation</span></a>
+          <a aria-describedby="mfrmr" href="https://github.com/Ryuya-dot-com/mfrmr" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="proj-grid grid related-tools">
+          <section>
+            <h4 id="jamoviMfrmr">jamoviMfrmr</h4>
+            <div class="desc" data-i18n="ja">jamoviで評価者の厳しさを比較し、課題数や評価者数を変えたときの得点の信頼性を検討できます。</div>
+            <div class="desc" data-i18n="en">Compare rater severity in jamovi and explore how changing the number of tasks or raters affects score reliability.</div>
+            <p class="project-note"><span data-i18n="ja">Windows（x64）とAppleシリコン搭載Mac向け。Rの別途インストールは不要です。</span><span data-i18n="en">For Windows x64 and Apple silicon Macs. No separate R installation is needed.</span></p>
+            <div class="proj-actions">
+              <a aria-describedby="jamoviMfrmr" class="option" href="https://github.com/Ryuya-dot-com/jamoviMfrmr/releases/tag/v0.1.0" target="_blank" rel="noopener"><span data-i18n="ja">jamovi用モジュール</span><span data-i18n="en">Get jamovi module</span></a>
+              <a aria-describedby="jamoviMfrmr" href="https://github.com/Ryuya-dot-com/jamoviMfrmr" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </section>
+          <section>
+            <h4 id="jaspMfrmr">jaspMfrmr</h4>
+            <div class="desc" data-i18n="ja">JASPで作文やスピーキングの評価データを分析し、評価者ごとの厳しさや得点の一貫性を確認できます。</div>
+            <div class="desc" data-i18n="en">Analyze writing and speaking assessments in JASP to compare rater severity and examine score consistency.</div>
+            <p class="project-note"><span data-i18n="ja">配布版はAppleシリコン搭載MacのJASP Desktop 0.99.0専用です。</span><span data-i18n="en">The installer is for JASP Desktop 0.99.0 on Apple silicon Macs only.</span></p>
+            <div class="proj-actions">
+              <a aria-describedby="jaspMfrmr" class="option" href="https://github.com/Ryuya-dot-com/jaspMfrmr/releases/tag/v0.2.0" target="_blank" rel="noopener"><span data-i18n="ja">JASP用モジュール</span><span data-i18n="en">Get JASP module</span></a>
+              <a aria-describedby="jaspMfrmr" href="https://github.com/Ryuya-dot-com/jaspMfrmr" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="proj-card featured grid">
+        <div class="proj-overview">
+          <span class="status" lang="en">Python · Beta · Streamlit</span>
+          <h3 id="mfrm-python">MFRM Python Application</h3>
+          <div class="desc" data-i18n="ja">ブラウザ上で多相ラッシュ測定のデータ確認、推定、適合度診断、可視化、報告書出力を行うスタンドアロンPythonアプリ。</div>
+          <div class="desc" data-i18n="en">A standalone Python application for browser-based many-facet data review, estimation, fit diagnostics, visualization, and publication-oriented export.</div>
+          <p class="project-note"><span data-i18n="ja">機密性のある評価データは、READMEの案内に従ってローカル実行してください。</span><span data-i18n="en">For confidential rating data, follow the README and run the application locally.</span></p>
+          <div class="proj-actions">
+            <a aria-describedby="mfrm-python" class="primary" href="https://mfrmpythonapplication-xodghmcghngx8cz5zmhfeg.streamlit.app" target="_blank" rel="noopener"><span data-i18n="ja">Streamlitを開く</span><span data-i18n="en">Open Streamlit</span></a>
+            <a aria-describedby="mfrm-python" href="https://github.com/Ryuya-dot-com/MFRM_Python_Application" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <section class="related-tools">
+          <span class="status" lang="en">Python 3.11–3.14</span>
+          <h4 id="mfrmpy">mfrmpy</h4>
+          <div class="desc" data-i18n="ja">Pythonのコードから多相ラッシュモデルを推定し、一般化可能性研究（G研究）と決定研究（D研究）を行うライブラリです。</div>
+          <div class="desc" data-i18n="en">A Python library for fitting many-facet Rasch models and running generalizability studies (G studies) and decision studies (D studies) in your own scripts.</div>
+          <div class="proj-actions">
+            <a aria-describedby="mfrmpy" class="option" href="https://github.com/Ryuya-dot-com/mfrmpy/releases/tag/v0.4.1" target="_blank" rel="noopener"><span data-i18n="ja">Pythonライブラリ</span><span data-i18n="en">Get Python library</span></a>
+            <a aria-describedby="mfrmpy" href="https://github.com/Ryuya-dot-com/mfrmpy" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </section>
+      </div>
+      <div class="proj-card wide">
+        <span class="status" lang="en">Julia</span>
+        <h3 id="bayesian-mgmfrm">BayesianMGMFRM.jl</h3>
+        <div class="desc" data-i18n="ja">ベイズ多相ラッシュモデルと多次元GMFRMの設計・推定・診断・再現ワークフロー。</div>
+        <div class="desc" data-i18n="en">Bayesian many-facet Rasch and multidimensional GMFRM design, fitting, diagnostic, and reproducibility workflows.</div>
+        <div class="proj-actions">
+          <a aria-describedby="bayesian-mgmfrm" href="https://github.com/Ryuya-dot-com/BayesianMGMFRM.jl" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+
     <h2><span data-i18n="ja">語彙・言語テスト</span><span data-i18n="en">Vocabulary &amp; Language Assessment</span></h2>
     <div class="proj-grid grid">
-      <div class="proj-card featured">
-        <span class="status" lang="en">JavaScript · GitHub Pages · Live CAT</span>
-        <h3 id="ljt-cat">LJT-CAT</h3>
-        <div class="desc" data-i18n="ja">英文を聞き、語の使われ方の適切さを判断するリスニング語彙意味判断課題のコンピュータ適応型テスト。日英UI、研究者設定、Excel出力に対応。</div>
-        <div class="desc" data-i18n="en">A computerized adaptive lexicosemantic judgment task for listening, with bilingual UI, researcher configuration, and Excel output.</div>
-        <div class="proj-actions">
-          <a aria-describedby="ljt-cat" class="primary" href="https://ryuya-dot-com.github.io/LJT_CAT/adaptive/" target="_blank" rel="noopener"><span data-i18n="ja">GitHub Pagesで試す</span><span data-i18n="en">Try on GitHub Pages</span></a>
-          <a aria-describedby="ljt-cat" href="https://ryuya-dot-com.github.io/LJT_CAT/adaptive/?research=1" target="_blank" rel="noopener"><span data-i18n="ja">研究者設定</span><span data-i18n="en">Researcher setup</span></a>
-          <a aria-describedby="ljt-cat" href="https://github.com/Ryuya-dot-com/LJT_CAT" target="_blank" rel="noopener">GitHub</a>
+      <div class="proj-card featured grid">
+        <div class="proj-overview">
+          <span class="status" lang="en">JavaScript · GitHub Pages · Live CAT</span>
+          <h3 id="ljt-cat">LJT-CAT</h3>
+          <div class="desc" data-i18n="ja">英文を聞き、語の使われ方の適切さを判断するリスニング語彙意味判断課題のコンピュータ適応型テスト。日英UI、研究者設定、Excel出力に対応。</div>
+          <div class="desc" data-i18n="en">A computerized adaptive lexicosemantic judgment task for listening, with bilingual UI, researcher configuration, and Excel output.</div>
+          <div class="proj-actions">
+            <a aria-describedby="ljt-cat" class="primary" href="https://ryuya-dot-com.github.io/LJT_CAT/adaptive/" target="_blank" rel="noopener"><span data-i18n="ja">GitHub Pagesで試す</span><span data-i18n="en">Try on GitHub Pages</span></a>
+            <a aria-describedby="ljt-cat" href="https://ryuya-dot-com.github.io/LJT_CAT/adaptive/?research=1" target="_blank" rel="noopener"><span data-i18n="ja">研究者設定</span><span data-i18n="en">Researcher setup</span></a>
+            <a aria-describedby="ljt-cat" href="https://github.com/Ryuya-dot-com/LJT_CAT" target="_blank" rel="noopener">GitHub</a>
+          </div>
         </div>
+        <section class="related-tools">
+          <span class="status"><span data-i18n="ja">GitHub Pages · 固定形式</span><span data-i18n="en">GitHub Pages · Fixed form</span></span>
+          <h4 id="ljt-public">LJT Public</h4>
+          <div class="desc" data-i18n="ja">一般向けのリスニング語彙意味判断テストです。40問版と160問版から選べます。どちらも登録不要で、時間制限はありません。</div>
+          <div class="desc" data-i18n="en">Try the public listening test for lexical meaning without registering. Choose the 40-item short form or the 160-item long form. Both are untimed.</div>
+          <p class="project-note"><span data-i18n="ja">CEFR表示は参考値です。どちらの版でも、共通する40問の得点から算出します。</span><span data-i18n="en">The CEFR estimate is for reference only. Both forms use the 40 shared items to calculate it.</span></p>
+          <div class="proj-actions">
+            <a aria-describedby="ljt-public" class="option" href="https://ryuya-dot-com.github.io/LJT-Public/short/" target="_blank" rel="noopener"><span data-i18n="ja">40問版を開く</span><span data-i18n="en">Short form (40 items)</span></a>
+            <a aria-describedby="ljt-public" class="option" href="https://ryuya-dot-com.github.io/LJT-Public/long/" target="_blank" rel="noopener"><span data-i18n="ja">160問版を開く</span><span data-i18n="en">Long form (160 items)</span></a>
+            <a aria-describedby="ljt-public" href="https://github.com/Ryuya-dot-com/LJT-Public" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </section>
       </div>
       <div class="proj-card">
         <span class="status" lang="en">GitHub Pages · Fixed form</span>
@@ -158,7 +250,7 @@
 
     <h2><span data-i18n="ja">教材</span><span data-i18n="en">Teaching Materials</span></h2>
     <div class="proj-grid grid">
-      <div class="proj-card featured">
+      <div class="proj-card featured wide">
         <span class="status" lang="en">GitHub Pages · Open book</span>
         <h3 id="r-guide"><span data-i18n="ja">Rによる統計解析実戦ガイド</span><span data-i18n="en">Practical Statistical Analysis with R</span></h3>
         <div class="desc" data-i18n="ja">英語教育・第二言語習得研究向けに、回帰、混合効果、ベイズ、IRT、時系列、メタ分析、因果推論等をRコードとともに解説するQuarto Book。</div>
@@ -238,18 +330,31 @@
           <a aria-describedby="auditory" href="https://github.com/Ryuya-dot-com/Audio_Discrimination" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <div class="proj-card featured">
-        <span class="status" lang="en">GitHub Pages · Cognitive tasks</span>
-        <h3 id="working-memory"><span data-i18n="ja">ワーキングメモリ課題</span><span data-i18n="en">Working-Memory Tasks</span></h3>
-        <div class="desc" data-i18n="ja">言語性・視空間性・複合スパンを測定する独立実施用Web課題。Digit Span、Corsi Block、Reading Span、Operation Spanをブラウザから利用できます。</div>
-        <div class="desc" data-i18n="en">Standalone browser tasks for verbal, visuospatial, and complex-span assessment: Digit Span, Corsi Block, Reading Span, and Operation Span.</div>
-        <div class="proj-actions">
-          <a aria-describedby="working-memory" class="option" href="https://ryuya-dot-com.github.io/DigitSpan/" target="_blank" rel="noopener">Digit Span</a>
-          <a aria-describedby="working-memory" class="option" href="https://ryuya-dot-com.github.io/Corsi/" target="_blank" rel="noopener">Corsi</a>
-          <a aria-describedby="working-memory" class="option" href="https://ryuya-dot-com.github.io/ReadingSpan/" target="_blank" rel="noopener">Reading Span</a>
-          <a aria-describedby="working-memory" class="option" href="https://ryuya-dot-com.github.io/OSPAN_TASK/" target="_blank" rel="noopener">OSPAN</a>
+      <div class="proj-card featured grid">
+        <div class="proj-overview">
+          <span class="status" lang="en">GitHub Pages · Cognitive tasks</span>
+          <h3 id="working-memory"><span data-i18n="ja">ワーキングメモリ課題</span><span data-i18n="en">Working-Memory Tasks</span></h3>
+          <div class="desc" data-i18n="ja">言語性・視空間性・複合スパンを測定する独立実施用Web課題。Digit Span、Corsi Block、Reading Span、Operation Spanをブラウザから利用できます。</div>
+          <div class="desc" data-i18n="en">Standalone browser tasks for verbal, visuospatial, and complex-span assessment: Digit Span, Corsi Block, Reading Span, and Operation Span.</div>
+          <div class="proj-actions">
+            <a aria-describedby="working-memory" class="option" href="https://ryuya-dot-com.github.io/DigitSpan/" target="_blank" rel="noopener">Digit Span</a>
+            <a aria-describedby="working-memory" class="option" href="https://ryuya-dot-com.github.io/Corsi/" target="_blank" rel="noopener">Corsi</a>
+            <a aria-describedby="working-memory" class="option" href="https://ryuya-dot-com.github.io/ReadingSpan/" target="_blank" rel="noopener">Reading Span</a>
+            <a aria-describedby="working-memory" class="option" href="https://ryuya-dot-com.github.io/OSPAN_TASK/" target="_blank" rel="noopener">OSPAN</a>
+          </div>
+          <p class="project-source-links">GitHub <a aria-describedby="working-memory" href="https://github.com/Ryuya-dot-com/DigitSpan" target="_blank" rel="noopener"><span class="sr-only">GitHub </span>Digit Span</a> <a aria-describedby="working-memory" href="https://github.com/Ryuya-dot-com/Corsi" target="_blank" rel="noopener"><span class="sr-only">GitHub </span>Corsi</a> <a aria-describedby="working-memory" href="https://github.com/Ryuya-dot-com/ReadingSpan" target="_blank" rel="noopener"><span class="sr-only">GitHub </span>Reading Span</a> <a aria-describedby="working-memory" href="https://github.com/Ryuya-dot-com/OSPAN_TASK" target="_blank" rel="noopener"><span class="sr-only">GitHub </span>OSPAN</a></p>
         </div>
-        <p class="project-source-links">GitHub <a aria-describedby="working-memory" href="https://github.com/Ryuya-dot-com/DigitSpan" target="_blank" rel="noopener"><span class="sr-only">GitHub </span>Digit Span</a> <a aria-describedby="working-memory" href="https://github.com/Ryuya-dot-com/Corsi" target="_blank" rel="noopener"><span class="sr-only">GitHub </span>Corsi</a> <a aria-describedby="working-memory" href="https://github.com/Ryuya-dot-com/ReadingSpan" target="_blank" rel="noopener"><span class="sr-only">GitHub </span>Reading Span</a> <a aria-describedby="working-memory" href="https://github.com/Ryuya-dot-com/OSPAN_TASK" target="_blank" rel="noopener"><span class="sr-only">GitHub </span>OSPAN</a></p>
+        <section class="related-tools">
+          <span class="status"><span data-i18n="ja">GitHub Pages · 予備実験</span><span data-i18n="en">GitHub Pages · Pilot</span></span>
+          <h4 id="symmetry-span">Symmetry Span</h4>
+          <div class="desc" data-i18n="ja">図形が左右対称かどうかを判断しながら、赤いマスの位置を提示順に覚えて再現する視空間ワーキングメモリ課題です。</div>
+          <div class="desc" data-i18n="en">A visuospatial working-memory task. Judge whether shapes are symmetrical while remembering the locations of red squares, then recall the locations in order.</div>
+          <p class="project-note"><span data-i18n="ja">PC向けの予備実験用アプリです。開始画面で日本語と英語を選べます。</span><span data-i18n="en">A pilot task for desktop browsers. Choose Japanese or English on the start screen.</span></p>
+          <div class="proj-actions">
+            <a aria-describedby="symmetry-span" class="option" href="https://ryuya-dot-com.github.io/SymmetrySpan/" target="_blank" rel="noopener"><span data-i18n="ja">予備実験版を開く</span><span data-i18n="en">Open pilot task</span></a>
+            <a aria-describedby="symmetry-span" href="https://github.com/Ryuya-dot-com/SymmetrySpan" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </section>
       </div>
     </div>
 
