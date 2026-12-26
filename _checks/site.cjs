@@ -17,11 +17,18 @@ async function check(page) {
       }
     }
     if (name === 'projects') {
-      const targets = await page.locator('#projects > h2, .development-projects summary').evaluateAll(nodes => nodes.map(n => '#' + n.id));
+      const targets = await page.locator('.project-heading :is(h2, summary)').evaluateAll(nodes => nodes.map(n => '#' + n.id));
       const links = page.locator('.project-toc a');
       assert.deepEqual(await links.evaluateAll(nodes => nodes.map(n => n.hash)), targets);
+      for (const [i, target] of targets.entries()) {
+        await links.nth(i).press('Enter');
+        await page.waitForFunction(hash => location.hash === hash, target);
+        if (target === '#in-development') await page.locator('.development-projects[open]').waitFor();
+        const section = page.locator('.project-heading').filter({ has: page.locator(target) });
+        await section.locator('a[href="#categories"]').press('Enter');
+        await page.waitForFunction(() => document.activeElement.id === 'categories');
+      }
       await links.last().press('Enter');
-      await page.locator('.development-projects[open]').waitFor();
       await page.locator('.development-projects summary').click();
       await links.last().click();
       await page.locator('.development-projects[open]').waitFor();
