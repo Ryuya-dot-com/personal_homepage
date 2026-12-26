@@ -441,7 +441,8 @@ details[open] > summary { border-bottom: 1px solid var(--rule); }
 .proj-actions { margin-top: auto; padding-top: var(--s2); }
 .proj-actions .primary:hover { color: var(--on-accent); background: var(--active); border-color: var(--active); }
 .proj-actions .option { color: var(--accent); border-color: currentColor; }
-.project-source-links { font-size: var(--small); }
+.project-source-links { width: 100%; font-size: var(--small); }
+.project-source-links .source-label { flex-basis: 10em; }
 .project-source-links a { text-decoration: underline; }
 .development-projects .proj-grid { padding-block: var(--s6); }
 .profile-more[open] { padding-bottom: var(--s6); }
