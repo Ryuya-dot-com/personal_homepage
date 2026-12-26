@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#3276da" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#3276da" stop-opacity=".48"/>
+      <stop offset=".74" stop-color="#2765cc" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#139ab2" stop-opacity=".66"/>
+    </linearGradient>
+    <g id="ribbon" fill="none" stroke="url(#ink)" stroke-width="1">
+      <path d="M0 196C206 -98 266 462 530 230S796 52 984 191"/>
+      <path d="M0 200C206 -84 266 448 530 227S796 64 984 184"/>
+      <path d="M0 204C206 -70 266 434 530 224S796 76 984 177"/>
+      <path d="M0 208C206 -56 266 420 530 221S796 88 984 170"/>
+      <path d="M0 212C206 -42 266 406 530 218S796 100 984 163"/>
+      <path d="M0 216C206 -28 266 392 530 215S796 112 984 156"/>
+      <path d="M0 220C206 -14 266 378 530 212S796 124 984 149"/>
+      <path d="M0 224C206 0 266 364 530 209S796 136 984 142"/>
+      <path d="M0 228C206 14 266 350 530 206S796 148 984 135"/>
+      <path d="M0 232C206 28 266 336 530 203S796 160 984 128"/>
+      <path d="M0 236C206 42 266 322 530 200S796 172 984 121"/>
+      <path d="M0 240C206 56 266 308 530 197S796 184 984 114"/>
+      <path d="M0 244C206 70 266 294 530 194S796 196 984 107"/>
+    </g>
+  </defs>
+  <use href="#ribbon"/>
+  <use href="#ribbon" transform="translate(0 368) scale(1 -1)" opacity=".46"/>
+</svg>

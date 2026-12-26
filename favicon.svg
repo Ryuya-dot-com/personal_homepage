@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1f3a5f"/>
-      <stop offset="1" stop-color="#9c6b30"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <text x="32" y="43" font-family="Georgia, 'Hiragino Mincho ProN', serif" font-size="27" font-weight="600" fill="#ffffff" text-anchor="middle">RK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <g fill="none" stroke="#1162c6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="M3 16Q12 15 20 21Q28 15 37 16V31Q28 30 20 35Q12 30 3 31Z"/>
+    <path d="M20 21V34M7 10Q14 10 20 15Q26 10 33 10M11 4Q16 5 20 8Q24 5 29 4"/>
+  </g>
 </svg>
