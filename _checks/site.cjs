@@ -25,6 +25,11 @@ async function check(page) {
       await page.locator('.development-projects summary').click();
       await links.last().click();
       await page.locator('.development-projects[open]').waitFor();
+      await page.reload();
+      await page.waitForFunction(() => {
+        const bounds = document.querySelector('.development-projects[open] summary')?.getBoundingClientRect();
+        return bounds && bounds.top >= document.querySelector('.site-header').getBoundingClientRect().bottom && bounds.bottom <= innerHeight;
+      });
     }
   }
 

@@ -52,20 +52,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const developmentLink = document.querySelector('.project-toc a[href="#in-development"]');
-  if (developmentLink) {
-    const summary = document.getElementById('in-development');
-    function revealDevelopment() {
-      if (location.hash !== developmentLink.hash) return;
-      summary.closest('details').open = true;
-      summary.scrollIntoView();
+  const categories = document.querySelector('.project-toc');
+  if (categories) {
+    function revealCategory() {
+      const heading = document.querySelector('#projects :is(h2, summary):target');
+      if (!heading) return;
+      const group = heading.closest('details');
+      if (group) group.open = true;
+      heading.scrollIntoView();
     }
     // Selecting the same link after closing the section doesn't fire hashchange.
-    developmentLink.addEventListener('click', event => {
-      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) revealDevelopment();
+    categories.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.target.closest('a')?.hash === location.hash) revealCategory();
     });
-    window.addEventListener('hashchange', revealDevelopment);
-    revealDevelopment();
+    window.addEventListener('hashchange', revealCategory);
+    // WebKit restores the scroll position after DOMContentLoaded.
+    window.addEventListener('load', () => requestAnimationFrame(revealCategory));
   }
 
   const panel = document.querySelector('.filter-panel');
