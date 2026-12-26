@@ -16,6 +16,16 @@ async function check(page) {
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' at ' + width);
       }
     }
+    if (name === 'projects') {
+      const targets = await page.locator('#projects > h2, .development-projects summary').evaluateAll(nodes => nodes.map(n => '#' + n.id));
+      const links = page.locator('.project-toc a');
+      assert.deepEqual(await links.evaluateAll(nodes => nodes.map(n => n.hash)), targets);
+      await links.last().press('Enter');
+      await page.locator('.development-projects[open]').waitFor();
+      await page.locator('.development-projects summary').click();
+      await links.last().click();
+      await page.locator('.development-projects[open]').waitFor();
+    }
   }
 
   await page.locator('[data-filter="sentence-comprehension"]').click();

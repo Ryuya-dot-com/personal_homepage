@@ -52,6 +52,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  const developmentLink = document.querySelector('.project-toc a[href="#in-development"]');
+  if (developmentLink) {
+    const summary = document.getElementById('in-development');
+    function revealDevelopment() {
+      if (location.hash !== developmentLink.hash) return;
+      summary.closest('details').open = true;
+      summary.scrollIntoView();
+    }
+    // Selecting the same link after closing the section doesn't fire hashchange.
+    developmentLink.addEventListener('click', event => {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) revealDevelopment();
+    });
+    window.addEventListener('hashchange', revealDevelopment);
+    revealDevelopment();
+  }
+
   const panel = document.querySelector('.filter-panel');
   if (!panel) return;
   panel.hidden = false;
